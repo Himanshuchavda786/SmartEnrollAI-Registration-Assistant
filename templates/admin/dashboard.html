@@ -1,0 +1,1819 @@
+{% block title %}
+    Admin Dashboard | SmartEnrollAI
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+    /* =========================================================
+        DASHBOARD PAGE
+    ========================================================== */
+
+    .dashboard-page {
+        width: 100%;
+    }
+
+
+    /* =========================================================
+        PAGE HEADER
+    ========================================================== */
+
+    .dashboard-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 32px;
+    }
+
+
+    .dashboard-title-section {
+        min-width: 0;
+    }
+
+
+    .dashboard-title {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.8px;
+        color: #111827;
+    }
+
+
+    .dashboard-subtitle {
+        margin: 8px 0 0;
+        font-size: 14px;
+        color: #6b7280;
+    }
+
+
+    .dashboard-date {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        background: #ffffff;
+        color: #4b5563;
+        font-size: 13px;
+        white-space: nowrap;
+        box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+
+    /* =========================================================
+        KPI GRID
+    ========================================================== */
+
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+        margin-bottom: 24px;
+    }
+
+
+    .kpi-card {
+        position: relative;
+        overflow: hidden;
+        min-height: 160px;
+        padding: 24px;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        background: #ffffff;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+
+    .kpi-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 14px 35px rgba(15, 23, 42, 0.09);
+    }
+
+
+    .kpi-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+        border-radius: 18px 0 0 18px;
+    }
+
+
+    .kpi-card-primary::after {
+        background: #2563eb;
+    }
+
+
+    .kpi-card-success::after {
+        background: #10b981;
+    }
+
+
+    .kpi-card-warning::after {
+        background: #f59e0b;
+    }
+
+
+    .kpi-card-purple::after {
+        background: #8b5cf6;
+    }
+
+
+    .kpi-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+
+    .kpi-label {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: #6b7280;
+    }
+
+
+    .kpi-value {
+        margin: 14px 0 0;
+        font-size: 34px;
+        font-weight: 800;
+        line-height: 1;
+        color: #111827;
+        letter-spacing: -1px;
+    }
+
+
+    .kpi-description {
+        margin: 14px 0 0;
+        font-size: 12px;
+        color: #9ca3af;
+    }
+
+
+    .kpi-icon {
+        width: 48px;
+        height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        font-size: 20px;
+    }
+
+
+    .kpi-icon-primary {
+        color: #2563eb;
+        background: #eff6ff;
+    }
+
+
+    .kpi-icon-success {
+        color: #10b981;
+        background: #ecfdf5;
+    }
+
+
+    .kpi-icon-warning {
+        color: #d97706;
+        background: #fffbeb;
+    }
+
+
+    .kpi-icon-purple {
+        color: #7c3aed;
+        background: #f5f3ff;
+    }
+
+
+    /* =========================================================
+        DASHBOARD GRID
+    ========================================================== */
+
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 24px;
+        margin-bottom: 24px;
+    }
+
+
+    .dashboard-card {
+        min-width: 0;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        background: #ffffff;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+    }
+
+
+    .dashboard-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 22px 24px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+
+    .dashboard-card-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        color: #111827;
+    }
+
+
+    .dashboard-card-description {
+        margin: 5px 0 0;
+        font-size: 12px;
+        color: #9ca3af;
+    }
+
+
+    .dashboard-card-body {
+        padding: 24px;
+    }
+
+
+    .chart-container {
+        position: relative;
+        min-height: 340px;
+        width: 100%;
+    }
+
+
+    /* =========================================================
+        PROGRAM BARS
+    ========================================================== */
+
+    .program-list {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+
+    .program-item {
+        width: 100%;
+    }
+
+
+    .program-info {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+
+
+    .program-name {
+        overflow: hidden;
+        font-size: 13px;
+        font-weight: 600;
+        color: #374151;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+
+    .program-count {
+        flex-shrink: 0;
+        font-size: 13px;
+        font-weight: 700;
+        color: #111827;
+    }
+
+
+    .program-bar-background {
+        width: 100%;
+        height: 10px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #eef2f7;
+    }
+
+
+    .program-bar {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(
+            90deg,
+            #2563eb,
+            #60a5fa
+        );
+        transition: width 0.5s ease;
+    }
+
+
+    /* =========================================================
+        SVG LINE CHART
+    ========================================================== */
+
+    .line-chart-wrapper {
+        width: 100%;
+        min-height: 340px;
+        overflow-x: auto;
+    }
+
+
+    .line-chart-svg {
+        display: block;
+        width: 100%;
+        min-width: 480px;
+        height: 340px;
+    }
+
+
+    .chart-grid-line {
+        stroke: #e5e7eb;
+        stroke-width: 1;
+    }
+
+
+    .chart-line {
+        fill: none;
+        stroke: #2563eb;
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+
+    .chart-area {
+        fill: rgba(37, 99, 235, 0.08);
+    }
+
+
+    .chart-point {
+        fill: #ffffff;
+        stroke: #2563eb;
+        stroke-width: 3;
+    }
+
+
+    .chart-label {
+        fill: #9ca3af;
+        font-size: 11px;
+        font-family: Inter, sans-serif;
+    }
+
+
+    .chart-value-label {
+        fill: #374151;
+        font-size: 11px;
+        font-weight: 600;
+        font-family: Inter, sans-serif;
+    }
+
+
+    /* =========================================================
+        TOP COLLEGES
+    ========================================================== */
+
+    .college-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+
+    .college-item {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px;
+        border: 1px solid #eef2f7;
+        border-radius: 14px;
+        transition:
+            background 0.2s ease,
+            transform 0.2s ease;
+    }
+
+
+    .college-item:hover {
+        background: #f8fafc;
+        transform: translateX(3px);
+    }
+
+
+    .college-rank {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: #eff6ff;
+        color: #2563eb;
+        font-size: 13px;
+        font-weight: 800;
+    }
+
+
+    .college-details {
+        flex: 1;
+        min-width: 0;
+    }
+
+
+    .college-name {
+        overflow: hidden;
+        margin: 0;
+        color: #374151;
+        font-size: 14px;
+        font-weight: 600;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+
+    .college-bar-background {
+        width: 100%;
+        height: 7px;
+        margin-top: 9px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: #eef2f7;
+    }
+
+
+    .college-bar {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(
+            90deg,
+            #8b5cf6,
+            #c4b5fd
+        );
+    }
+
+
+    .college-count {
+        flex-shrink: 0;
+        color: #111827;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+
+    /* =========================================================
+        EMPTY STATE
+    ========================================================== */
+
+    .empty-state {
+        min-height: 280px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+
+    .empty-state-icon {
+        width: 64px;
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+        border-radius: 50%;
+        background: #f8fafc;
+        color: #94a3b8;
+        font-size: 28px;
+    }
+
+
+    .empty-state-title {
+        margin: 0;
+        color: #374151;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+
+    .empty-state-text {
+        max-width: 340px;
+        margin: 8px 0 0;
+        color: #9ca3af;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+
+    /* =========================================================
+        RESPONSIVE
+    ========================================================== */
+
+    @media (max-width: 1200px) {
+
+        .kpi-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+    }
+
+
+    @media (max-width: 900px) {
+
+        .dashboard-grid {
+            grid-template-columns: 1fr;
+        }
+
+    }
+
+
+    @media (max-width: 576px) {
+
+        .dashboard-header {
+            flex-direction: column;
+        }
+
+        .kpi-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .dashboard-title {
+            font-size: 26px;
+        }
+
+        .kpi-card {
+            min-height: 140px;
+        }
+
+        .dashboard-card-header,
+        .dashboard-card-body {
+            padding: 18px;
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+{% set kpis = dashboard_data.get("kpis", {}) %}
+{% set programs = dashboard_data.get("program_statistics", []) %}
+{% set timeline = dashboard_data.get("registrations_over_time", []) %}
+{% set colleges = dashboard_data.get("top_colleges", []) %}
+
+
+<div class="dashboard-page">
+
+
+    <!-- ======================================================
+        DASHBOARD HEADER
+    ======================================================= -->
+
+    <div class="dashboard-header">
+
+        <div class="dashboard-title-section">
+
+            <h1 class="dashboard-title">
+
+                Dashboard
+
+            </h1>
+
+            <p class="dashboard-subtitle">
+
+                SmartEnrollAI administration overview and
+                student registration insights.
+
+            </p>
+
+        </div>
+
+
+        <div class="dashboard-date">
+
+            <i class="bi bi-calendar3"></i>
+
+            <span id="dashboardCurrentDate">
+
+                Loading date...
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================================
+        KPI CARDS
+    ======================================================= -->
+
+    <section class="kpi-grid">
+
+
+        <!-- ==================================================
+            TOTAL REGISTRATIONS
+        =================================================== -->
+
+        <article
+            class="kpi-card kpi-card-primary"
+        >
+
+            <div class="kpi-top">
+
+                <div>
+
+                    <p class="kpi-label">
+
+                        Total Registrations
+
+                    </p>
+
+                    <h2 class="kpi-value">
+
+                        {{
+                            kpis.get(
+                                "total_registrations",
+                                0
+                            )
+                        }}
+
+                    </h2>
+
+                </div>
+
+
+                <div
+                    class="kpi-icon kpi-icon-primary"
+                >
+
+                    <i
+                        class="bi bi-people-fill"
+                    ></i>
+
+                </div>
+
+            </div>
+
+
+            <p class="kpi-description">
+
+                Total student registrations recorded.
+
+            </p>
+
+        </article>
+
+
+        <!-- ==================================================
+            TODAY'S REGISTRATIONS
+        =================================================== -->
+
+        <article
+            class="kpi-card kpi-card-success"
+        >
+
+            <div class="kpi-top">
+
+                <div>
+
+                    <p class="kpi-label">
+
+                        Today's Registrations
+
+                    </p>
+
+                    <h2 class="kpi-value">
+
+                        {{
+                            kpis.get(
+                                "today_registrations",
+                                0
+                            )
+                        }}
+
+                    </h2>
+
+                </div>
+
+
+                <div
+                    class="kpi-icon kpi-icon-success"
+                >
+
+                    <i
+                        class="bi bi-calendar-check-fill"
+                    ></i>
+
+                </div>
+
+            </div>
+
+
+            <p class="kpi-description">
+
+                New registrations received today.
+
+            </p>
+
+        </article>
+
+
+        <!-- ==================================================
+            COMPLETED REGISTRATIONS
+        =================================================== -->
+
+        <article
+            class="kpi-card kpi-card-warning"
+        >
+
+            <div class="kpi-top">
+
+                <div>
+
+                    <p class="kpi-label">
+
+                        Completed
+
+                    </p>
+
+                    <h2 class="kpi-value">
+
+                        {{
+                            kpis.get(
+                                "completed_registrations",
+                                0
+                            )
+                        }}
+
+                    </h2>
+
+                </div>
+
+
+                <div
+                    class="kpi-icon kpi-icon-warning"
+                >
+
+                    <i
+                        class="bi bi-check2-circle"
+                    ></i>
+
+                </div>
+
+            </div>
+
+
+            <p class="kpi-description">
+
+                Successfully completed registrations.
+
+            </p>
+
+        </article>
+
+
+        <!-- ==================================================
+            UNIQUE COLLEGES
+        =================================================== -->
+
+        <article
+            class="kpi-card kpi-card-purple"
+        >
+
+            <div class="kpi-top">
+
+                <div>
+
+                    <p class="kpi-label">
+
+                        Unique Colleges
+
+                    </p>
+
+                    <h2 class="kpi-value">
+
+                        {{
+                            kpis.get(
+                                "unique_colleges",
+                                0
+                            )
+                        }}
+
+                    </h2>
+
+                </div>
+
+
+                <div
+                    class="kpi-icon kpi-icon-purple"
+                >
+
+                    <i
+                        class="bi bi-building"
+                    ></i>
+
+                </div>
+
+            </div>
+
+
+            <p class="kpi-description">
+
+                Colleges represented in registrations.
+
+            </p>
+
+        </article>
+
+    </section>
+
+
+    <!-- ======================================================
+        FIRST ROW
+        PROGRAM STATISTICS + REGISTRATIONS OVER TIME
+    ======================================================= -->
+
+    <section class="dashboard-grid">
+
+
+        <!-- ==================================================
+            REGISTRATIONS BY PROGRAM
+        =================================================== -->
+
+        <article class="dashboard-card">
+
+            <div class="dashboard-card-header">
+
+                <div>
+
+                    <h2 class="dashboard-card-title">
+
+                        Registrations by Program
+
+                    </h2>
+
+                    <p
+                        class="dashboard-card-description"
+                    >
+
+                        Most popular internship programs.
+
+                    </p>
+
+                </div>
+
+
+                <i
+                    class="bi bi-bar-chart-line"
+                    style="
+                        color: #2563eb;
+                        font-size: 20px;
+                    "
+                ></i>
+
+            </div>
+
+
+            <div class="dashboard-card-body">
+
+
+                {% if programs %}
+
+                    {% set max_program_count =
+                        programs
+                        | map(attribute="count")
+                        | max
+                    %}
+
+
+                    <div class="program-list">
+
+                        {% for item in programs %}
+
+                            {% set percentage =
+                                (
+                                    item.get("count", 0)
+                                    /
+                                    max_program_count
+                                    * 100
+                                )
+                                if max_program_count > 0
+                                else 0
+                            %}
+
+
+                            <div class="program-item">
+
+                                <div class="program-info">
+
+                                    <span
+                                        class="program-name"
+                                        title="{{ item.get('program', 'Unknown Program') }}"
+                                    >
+
+                                        {{
+                                            item.get(
+                                                "program",
+                                                "Unknown Program"
+                                            )
+                                        }}
+
+                                    </span>
+
+
+                                    <span
+                                        class="program-count"
+                                    >
+
+                                        {{
+                                            item.get(
+                                                "count",
+                                                0
+                                            )
+                                        }}
+
+                                    </span>
+
+                                </div>
+
+
+                                <div
+                                    class="program-bar-background"
+                                >
+
+                                    <div
+                                        class="program-bar"
+                                        style="
+                                            width:
+                                            {{ percentage }}%;
+                                        "
+                                    ></div>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <div
+                            class="empty-state-icon"
+                        >
+
+                            <i
+                                class="bi bi-bar-chart"
+                            ></i>
+
+                        </div>
+
+
+                        <h3
+                            class="empty-state-title"
+                        >
+
+                            No program data available
+
+                        </h3>
+
+
+                        <p
+                            class="empty-state-text"
+                        >
+
+                            Program statistics will appear here
+                            when students complete registrations.
+
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </article>
+
+
+        <!-- ==================================================
+            REGISTRATIONS OVER TIME
+        =================================================== -->
+
+        <article class="dashboard-card">
+
+            <div class="dashboard-card-header">
+
+                <div>
+
+                    <h2 class="dashboard-card-title">
+
+                        Registrations Over Time
+
+                    </h2>
+
+                    <p
+                        class="dashboard-card-description"
+                    >
+
+                        Daily student registration activity.
+
+                    </p>
+
+                </div>
+
+
+                <i
+                    class="bi bi-graph-up-arrow"
+                    style="
+                        color: #10b981;
+                        font-size: 20px;
+                    "
+                ></i>
+
+            </div>
+
+
+            <div class="dashboard-card-body">
+
+
+                {% if timeline %}
+
+                    <div
+                        class="line-chart-wrapper"
+                    >
+
+                        <svg
+                            id="registrationTimelineChart"
+                            class="line-chart-svg"
+                            viewBox="0 0 600 340"
+                            preserveAspectRatio="none"
+                            role="img"
+                            aria-label="Registrations over time chart"
+                        >
+                        </svg>
+
+                    </div>
+
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <div
+                            class="empty-state-icon"
+                        >
+
+                            <i
+                                class="bi bi-graph-up"
+                            ></i>
+
+                        </div>
+
+
+                        <h3
+                            class="empty-state-title"
+                        >
+
+                            No timeline data available
+
+                        </h3>
+
+
+                        <p
+                            class="empty-state-text"
+                        >
+
+                            Registration activity will appear
+                            when registration dates are available.
+
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- ======================================================
+        SECOND ROW
+        TOP COLLEGES
+    ======================================================= -->
+
+    <section>
+
+        <article class="dashboard-card">
+
+            <div class="dashboard-card-header">
+
+                <div>
+
+                    <h2 class="dashboard-card-title">
+
+                        Top Colleges
+
+                    </h2>
+
+                    <p
+                        class="dashboard-card-description"
+                    >
+
+                        Colleges with the highest number
+                        of student registrations.
+
+                    </p>
+
+                </div>
+
+
+                <i
+                    class="bi bi-building-fill"
+                    style="
+                        color: #8b5cf6;
+                        font-size: 20px;
+                    "
+                ></i>
+
+            </div>
+
+
+            <div class="dashboard-card-body">
+
+
+                {% if colleges %}
+
+                    {% set max_college_count =
+                        colleges
+                        | map(attribute="count")
+                        | max
+                    %}
+
+
+                    <div class="college-list">
+
+                        {% for item in colleges %}
+
+                            {% set percentage =
+                                (
+                                    item.get("count", 0)
+                                    /
+                                    max_college_count
+                                    * 100
+                                )
+                                if max_college_count > 0
+                                else 0
+                            %}
+
+
+                            <div class="college-item">
+
+
+                                <!-- Rank -->
+
+                                <div
+                                    class="college-rank"
+                                >
+
+                                    {{ loop.index }}
+
+                                </div>
+
+
+                                <!-- College -->
+
+                                <div
+                                    class="college-details"
+                                >
+
+                                    <p
+                                        class="college-name"
+                                        title="{{ item.get('college', 'Unknown College') }}"
+                                    >
+
+                                        {{
+                                            item.get(
+                                                "college",
+                                                "Unknown College"
+                                            )
+                                        }}
+
+                                    </p>
+
+
+                                    <div
+                                        class="college-bar-background"
+                                    >
+
+                                        <div
+                                            class="college-bar"
+                                            style="
+                                                width:
+                                                {{ percentage }}%;
+                                            "
+                                        ></div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- Count -->
+
+                                <div
+                                    class="college-count"
+                                >
+
+                                    {{
+                                        item.get(
+                                            "count",
+                                            0
+                                        )
+                                    }}
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                {% else %}
+
+                    <div class="empty-state">
+
+                        <div
+                            class="empty-state-icon"
+                        >
+
+                            <i
+                                class="bi bi-building"
+                            ></i>
+
+                        </div>
+
+
+                        <h3
+                            class="empty-state-title"
+                        >
+
+                            No college data available
+
+                        </h3>
+
+
+                        <p
+                            class="empty-state-text"
+                        >
+
+                            College statistics will appear here
+                            after student registrations are recorded.
+
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </article>
+
+    </section>
+
+
+    <!-- ======================================================
+        SAFE DATA FOR JAVASCRIPT
+    ======================================================= -->
+
+    <script>
+
+    window.timelineData = {{ timeline | tojson | safe }};
+
+    </script>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+    "use strict";
+
+
+    /* =========================================================
+        DASHBOARD DATE
+    ========================================================== */
+
+    function setDashboardDate() {
+
+        const dateElement = document.getElementById(
+            "dashboardCurrentDate"
+        );
+
+        if (!dateElement) {
+
+            return;
+
+        }
+
+        const currentDate = new Date();
+
+        const formattedDate = currentDate.toLocaleDateString(
+            "en-IN",
+            {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            }
+        );
+
+        dateElement.textContent = formattedDate;
+
+    }
+
+
+    /* =========================================================
+        READ TIMELINE DATA
+    ========================================================== */
+
+    function getTimelineData() {
+
+        const dataElement = document.getElementById(
+            "timelineData"
+        );
+
+        if (!dataElement) {
+
+            return [];
+
+        }
+
+        try {
+
+            const data = JSON.parse(
+                dataElement.textContent
+            );
+
+            if (!Array.isArray(data)) {
+
+                return [];
+
+            }
+
+            return data;
+
+        }
+
+        catch (error) {
+
+            console.error(
+                "Unable to read timeline data:",
+                error
+            );
+
+            return [];
+
+        }
+
+    }
+
+
+    /* =========================================================
+        FORMAT DATE
+    ========================================================== */
+
+    function formatChartDate(
+        dateValue
+    ) {
+
+        try {
+
+            const date = new Date(
+                `${dateValue}T00:00:00`
+            );
+
+            return date.toLocaleDateString(
+                "en-IN",
+                {
+                    day: "numeric",
+                    month: "short"
+                }
+            );
+
+        }
+
+        catch (error) {
+
+            return dateValue;
+
+        }
+
+    }
+
+
+    /* =========================================================
+        RENDER REGISTRATION TIMELINE SVG CHART
+    ========================================================== */
+
+    function renderTimelineChart() {
+
+        const chart = document.getElementById(
+            "registrationTimelineChart"
+        );
+
+        if (!chart) {
+
+            return;
+
+        }
+
+        const data = getTimelineData();
+
+        if (!data.length) {
+
+            return;
+
+        }
+
+
+        const width = 600;
+        const height = 340;
+
+        const padding = {
+
+            top: 30,
+            right: 30,
+            bottom: 55,
+            left: 45
+
+        };
+
+
+        const chartWidth = (
+            width
+            - padding.left
+            - padding.right
+        );
+
+        const chartHeight = (
+            height
+            - padding.top
+            - padding.bottom
+        );
+
+
+        const counts = data.map(
+            function (item) {
+
+                const value = Number(
+                    item.count
+                );
+
+                return Number.isFinite(
+                    value
+                )
+                    ? value
+                    : 0;
+
+            }
+        );
+
+
+        const maxValue = Math.max(
+            ...counts,
+            1
+        );
+
+
+        const gridSteps = 4;
+
+        let svgContent = "";
+
+
+        /* =====================================================
+            GRID LINES + Y AXIS LABELS
+        ====================================================== */
+
+        for (
+            let step = 0;
+            step <= gridSteps;
+            step++
+        ) {
+
+            const y = (
+                padding.top
+                +
+                (
+                    chartHeight
+                    /
+                    gridSteps
+                )
+                * step
+            );
+
+
+            const value = Math.round(
+                maxValue
+                -
+                (
+                    maxValue
+                    /
+                    gridSteps
+                )
+                * step
+            );
+
+
+            svgContent += `
+                <line
+                    class="chart-grid-line"
+                    x1="${padding.left}"
+                    y1="${y}"
+                    x2="${width - padding.right}"
+                    y2="${y}"
+                ></line>
+
+                <text
+                    class="chart-label"
+                    x="${padding.left - 10}"
+                    y="${y + 4}"
+                    text-anchor="end"
+                >
+                    ${value}
+                </text>
+            `;
+
+        }
+
+
+        /* =====================================================
+            CALCULATE POINTS
+        ====================================================== */
+
+        const points = data.map(
+            function (
+                item,
+                index
+            ) {
+
+                const x = (
+                    data.length === 1
+                        ? (
+                            padding.left
+                            +
+                            chartWidth
+                            / 2
+                        )
+                        : (
+                            padding.left
+                            +
+                            (
+                                index
+                                /
+                                (
+                                    data.length
+                                    - 1
+                                )
+                            )
+                            * chartWidth
+                        )
+                );
+
+
+                const value = Number(
+                    item.count
+                ) || 0;
+
+
+                const y = (
+                    padding.top
+                    +
+                    chartHeight
+                    -
+                    (
+                        value
+                        /
+                        maxValue
+                    )
+                    * chartHeight
+                );
+
+
+                return {
+
+                    x: x,
+                    y: y,
+                    value: value,
+                    date: item.date
+
+                };
+
+            }
+        );
+
+
+        /* =====================================================
+            LINE PATH
+        ====================================================== */
+
+        const linePath = points
+            .map(
+                function (
+                    point,
+                    index
+                ) {
+
+                    const command = (
+                        index === 0
+                            ? "M"
+                            : "L"
+                    );
+
+                    return (
+                        `${command}
+                        ${point.x}
+                        ${point.y}`
+                    );
+
+                }
+            )
+            .join(" ");
+
+
+        /* =====================================================
+            AREA PATH
+        ====================================================== */
+
+        const firstPoint = points[0];
+
+        const lastPoint = points[
+            points.length - 1
+        ];
+
+
+        const bottomY = (
+            padding.top
+            + chartHeight
+        );
+
+
+        const areaPath = `
+            M ${firstPoint.x} ${bottomY}
+            L ${linePath.substring(1)}
+            L ${lastPoint.x} ${bottomY}
+            Z
+        `;
+
+
+        svgContent += `
+            <path
+                class="chart-area"
+                d="${areaPath}"
+            ></path>
+
+            <path
+                class="chart-line"
+                d="${linePath}"
+            ></path>
+        `;
+
+
+        /* =====================================================
+            POINTS + LABELS
+        ====================================================== */
+
+        points.forEach(
+            function (
+                point
+            ) {
+
+                svgContent += `
+                    <circle
+                        class="chart-point"
+                        cx="${point.x}"
+                        cy="${point.y}"
+                        r="5"
+                    ></circle>
+
+                    <text
+                        class="chart-value-label"
+                        x="${point.x}"
+                        y="${point.y - 12}"
+                        text-anchor="middle"
+                    >
+                        ${point.value}
+                    </text>
+                `;
+
+            }
+        );
+
+
+        /* =====================================================
+            X AXIS LABELS
+        ====================================================== */
+
+        points.forEach(
+            function (
+                point,
+                index
+            ) {
+
+                const shouldShowLabel = (
+
+                    data.length <= 7
+
+                    ||
+
+                    index === 0
+
+                    ||
+
+                    index === (
+                        data.length - 1
+                    )
+
+                    ||
+
+                    index % Math.ceil(
+                        data.length / 6
+                    ) === 0
+
+                );
+
+
+                if (
+                    shouldShowLabel
+                ) {
+
+                    svgContent += `
+                        <text
+                            class="chart-label"
+                            x="${point.x}"
+                            y="${height - 20}"
+                            text-anchor="middle"
+                        >
+                            ${formatChartDate(
+                                point.date
+                            )}
+                        </text>
+                    `;
+
+                }
+
+            }
+        );
+
+
+        chart.innerHTML = svgContent;
+
+    }
+
+
+    /* =========================================================
+        INITIALIZE DASHBOARD
+    ========================================================== */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            setDashboardDate();
+
+            renderTimelineChart();
+
+        }
+    );
+
+</script>
+
+{% endblock %}

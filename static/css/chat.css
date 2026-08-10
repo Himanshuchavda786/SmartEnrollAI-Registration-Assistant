@@ -1,0 +1,8394 @@
+/*=============================================================================
+    SmartEnrollAI
+    AI Registration Assistant
+
+    Part 1
+    -----------------------------------
+    ✓ Global Theme
+    ✓ Sidebar
+    ✓ Sidebar Animation
+    ✓ Header
+    ✓ Welcome Screen
+    ✓ Suggestion Cards
+
+=============================================================================*/
+
+
+/*=============================================================================
+    GOOGLE FONT
+=============================================================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+
+/*=============================================================================
+    CSS VARIABLES
+=============================================================================*/
+
+:root{
+
+    /* Brand */
+
+    --primary:#3b82f6;
+    --primary-dark:#2563eb;
+    --secondary:#06b6d4;
+
+    /* Background */
+
+    --bg:#0b1220;
+    --bg-secondary:#111827;
+    --bg-card:#182235;
+    --bg-hover:#23314b;
+
+    /* Text */
+
+    --white:#ffffff;
+    --text:#e5e7eb;
+    --muted:#94a3b8;
+
+    /* Border */
+
+    --border:rgba(255,255,255,.08);
+
+    /* Success */
+
+    --success:#22c55e;
+
+    /* Radius */
+
+    --radius:18px;
+
+    /* Shadow */
+
+    --shadow:
+
+        0 15px 40px rgba(0,0,0,.35);
+
+}
+
+
+
+/*=============================================================================
+    RESET
+=============================================================================*/
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:"Inter",sans-serif;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    overflow:hidden;
+
+    height:100vh;
+
+}
+
+
+
+/*=============================================================================
+    ROOT CONTAINER
+=============================================================================*/
+
+.chat-container{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #0b1220,
+            #111827
+        );
+
+    overflow: hidden;
+
+
+}
+
+
+
+/*=============================================================================
+    SIDEBAR
+=============================================================================*/
+
+.chat-sidebar{
+
+    width:300px;
+
+    min-width:300px;
+
+    height:100vh;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:space-between;
+
+    background:
+
+        rgba(17,24,39,.92);
+
+    backdrop-filter:blur(22px);
+
+    border-right:1px solid var(--border);
+
+    transition:.35s;
+
+}
+
+
+/*=============================================================================
+SIDEBAR SCROLLBAR
+=============================================================================*/
+
+.chat-sidebar::-webkit-scrollbar{
+
+    width:3px;      /* 3px for extra thin */
+
+}
+
+.chat-sidebar::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+.chat-sidebar::-webkit-scrollbar-thumb{
+
+    background:#2b3a52;
+
+    border-radius:20px;
+
+}
+
+.chat-sidebar::-webkit-scrollbar-thumb:hover{
+
+    background:#3b82f6;
+
+}
+
+/*=============================================================================
+    COLLAPSED SIDEBAR
+=============================================================================*/
+
+.chat-sidebar.collapsed{
+
+    width:90px;
+
+    min-width:90px;
+
+}
+
+.chat-sidebar.collapsed .sidebar-title,
+.chat-sidebar.collapsed .sidebar-subtitle,
+.chat-sidebar.collapsed span,
+.chat-sidebar.collapsed .history-title,
+.chat-sidebar.collapsed .history-item{
+
+    display:none;
+
+}
+
+.chat-sidebar.collapsed .sidebar-item{
+
+    justify-content:center;
+
+}
+
+.chat-sidebar.collapsed .new-chat-btn{
+
+    justify-content:center;
+
+}
+
+
+
+/*=============================================================================
+    TOP SECTION
+=============================================================================*/
+
+.sidebar-top{
+
+    padding:24px;
+
+    flex:1;
+    overflow-y:auto;
+
+}
+
+
+
+/*=============================================================================
+    BRAND
+=============================================================================*/
+
+.sidebar-brand{
+
+    position: relative;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    margin-bottom:28px;
+
+}
+
+
+.sidebar-logo{
+
+    width:52px;
+
+    height:52px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:24px;
+
+    color:white;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    box-shadow:
+
+        0 10px 25px rgba(59,130,246,.4);
+
+}
+
+.sidebar-title{
+
+    font-size:20px;
+
+    font-weight:700;
+
+    color:white;
+
+}
+
+.sidebar-subtitle{
+
+    margin-top:3px;
+
+    color:var(--muted);
+
+    font-size:13px;
+
+}
+
+
+
+/*=============================================================================
+    NEW CHAT
+=============================================================================*/
+
+.new-chat-btn{
+
+    width:100%;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:12px;
+
+    padding:15px;
+
+    border-radius:15px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    color:white;
+
+    font-weight:600;
+
+    margin-bottom:21px;
+
+    margin-top: 38px;
+
+    transition:.25s;
+
+}
+
+.new-chat-btn:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+
+        0 15px 35px rgba(37,99,235,.45);
+
+}
+
+
+
+/*=============================================================================
+    SIDEBAR MENU
+=============================================================================*/
+
+.sidebar-menu{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+}
+
+.sidebar-item{
+
+    display:flex;
+
+    align-items:center;
+
+    height : 44px;
+
+    gap:11px;
+
+    padding:10px 14px;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    color:var(--text);
+
+}
+
+.sidebar-item:hover{
+
+    background:var(--bg-hover);
+
+}
+
+.sidebar-item.active{
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    color:white;
+
+}
+
+.sidebar-icon{
+
+    font-size:20px;
+
+}
+
+
+
+/*=============================================================================
+    CHAT HISTORY
+=============================================================================*/
+
+.chat-history{
+
+    margin-top:35px;
+
+}
+
+.history-title{
+
+    color:var(--muted);
+
+    font-size:13px;
+
+    margin-bottom:12px;
+
+    font-weight:600;
+
+}
+
+.history-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+}
+
+.history-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    padding:8px 10px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+    color:var(--muted);
+
+    font-size:13px;
+
+}
+
+.history-item:hover{
+
+    background:var(--bg-hover);
+
+    color:white;
+
+}
+
+.history-item.active{
+
+    background:rgba(59,130,246,.15);
+
+    color:white;
+
+}
+
+
+
+/*=============================================================================
+    SIDEBAR FOOTER
+=============================================================================*/
+
+.sidebar-footer{
+
+    padding:22px;
+
+    border-top:1px solid var(--border);
+
+    flex-shrink:0;
+
+    position:sticky;
+
+    bottom:0;
+
+    background:#111827;
+
+}
+
+
+
+/*=============================================================================
+    USER CARD
+=============================================================================*/
+
+.user-card{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:16px;
+
+    border-radius:18px;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid var(--border);
+
+}
+
+.user-avatar{
+
+    width:50px;
+
+    height:50px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-weight:700;
+
+    color:white;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+}
+
+.user-name{
+
+    font-weight:600;
+
+}
+
+.user-role{
+
+    font-size:13px;
+
+    color:var(--muted);
+
+}
+
+
+
+/*=============================================================================
+    LOGOUT
+=============================================================================*/
+
+.logout-btn{
+
+    margin-top:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    text-decoration:none;
+
+    color:white;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    background:#ef4444;
+
+    transition:.25s;
+
+}
+
+.logout-btn:hover{
+
+    background:#dc2626;
+
+}
+
+
+
+/*=============================================================================
+    MAIN CHAT
+=============================================================================*/
+
+.chat-main{
+
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+
+    height: 100vh;
+
+    flex: 1;
+    flex-direction: column;
+
+    display: flex;
+
+    background: var(--background);
+
+    overflow: hidden;
+}
+
+/*=============================================================================
+    MAIN BRAND
+    SmartEnrollAI branding displayed inside the main chat workspace
+=============================================================================*/
+
+.main-brand {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    position: absolute;
+
+    top: 14px;
+    left: 20px;
+
+    z-index: 20;
+
+    padding: 0;
+
+    background: transparent;
+
+    border: none;
+
+    box-shadow: none;
+
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/*-----------------------------------------------------------------------------
+    BRAND LOGO
+-----------------------------------------------------------------------------*/
+
+.main-brand-logo {
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+
+    color: #ffffff;
+
+    font-size: 18px;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    box-shadow:
+        0 6px 18px rgba(59, 130, 246, 0.25);
+}
+
+.main-brand-logo:hover {
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 10px 28px rgba(59, 130, 246, 0.38);
+}
+
+
+/*-----------------------------------------------------------------------------
+    BRAND TEXT
+-----------------------------------------------------------------------------*/
+
+.main-brand-text {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    min-width: 0;
+}
+
+
+/*-----------------------------------------------------------------------------
+    BRAND TITLE
+-----------------------------------------------------------------------------*/
+
+.main-brand-title {
+    color: #f8fafc;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.2px;
+
+    white-space: nowrap;
+}
+
+
+/*-----------------------------------------------------------------------------
+    BRAND SUBTITLE
+-----------------------------------------------------------------------------*/
+
+.main-brand-subtitle {
+    margin-top: 3px;
+
+    color: #94a3b8;
+
+    font-size: 11px;
+
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    letter-spacing: 0.1px;
+
+    white-space: nowrap;
+}
+
+
+/*=============================================================================
+    MAIN CHAT CONTENT
+=============================================================================*/
+
+.chat-content {
+    position: relative;
+
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scroll-behavior: smooth;
+
+    padding: 0 24px;
+}
+
+
+/*-----------------------------------------------------------------------------
+    CHAT CONTENT SCROLLBAR
+-----------------------------------------------------------------------------*/
+
+.chat-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.chat-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-content::-webkit-scrollbar-thumb {
+    background: rgba(71, 85, 105, 0.65);
+
+    border-radius: 20px;
+}
+
+.chat-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(59, 130, 246, 0.75);
+}
+
+
+/* Firefox */
+
+.chat-content {
+    scrollbar-width: thin;
+
+    scrollbar-color:
+        rgba(71, 85, 105, 0.65)
+        transparent;
+}
+
+
+/*=============================================================================
+    RESPONSIVE
+=============================================================================*/
+
+@media (max-width: 768px) {
+
+    .main-brand {
+        min-height: 64px;
+
+        padding: 12px 18px;
+
+        gap: 10px;
+    }
+
+    .main-brand-logo {
+        width: 38px;
+        height: 38px;
+
+        border-radius: 11px;
+
+        font-size: 18px;
+    }
+
+    .main-brand-title {
+        font-size: 15px;
+    }
+
+    .main-brand-subtitle {
+        font-size: 10px;
+    }
+
+    .chat-content {
+        padding: 0 16px;
+    }
+}
+
+.header-left{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+}
+
+.sidebar-toggle {
+    position: absolute;
+
+    top: 12px;
+    right: 16px;
+
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    color: white;
+
+    background: rgba(255,255,255,.05);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: .25s;
+
+    z-index: 10;
+}
+
+.sidebar-toggle:hover{
+
+    background:var(--primary);
+
+}
+
+.header-status{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+.ai-status{
+
+    width:12px;
+
+    height:12px;
+
+    border-radius:50%;
+
+    background:var(--success);
+
+    box-shadow:0 0 15px var(--success);
+
+}
+
+.header-title{
+
+    font-size:17px;
+
+    font-weight:700;
+
+    letter-spacing:.2px;
+
+    color:#ffffff;
+
+    line-height:1.2;
+
+}
+
+.header-description{
+
+    margin-top:2px;
+
+    color:#94a3b8;
+
+    font-size:11px;
+
+    letter-spacing:.2px;
+
+}
+
+
+/*=============================================================================
+    CHAT CONTENT
+=============================================================================*/
+
+.chat-content{
+
+    flex:1;
+
+    min-height: 0;
+
+    width: 100%;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    display:flex;
+    flex-direction: column;
+
+    scroll-behavior: smooth;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px;
+
+}
+
+
+
+/*=============================================================================
+    WELCOME SCREEN
+=============================================================================*/
+
+.welcome-screen{
+
+    width: 100%;
+    min-height: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 40px 20px;
+
+    box-sizing: border-box;
+
+}
+
+.welcome-logo{
+
+    width:110px;
+
+    height:110px;
+
+    margin:auto;
+
+    border-radius:28px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:white;
+
+    font-size:55px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    box-shadow:
+
+        0 25px 60px rgba(37,99,235,.45);
+
+}
+
+.welcome-title{
+
+    display: block;
+
+    width: 100%;
+    max-width: 800px;
+
+    margin: 0 0 16px;
+
+    font-size: 36px;
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    text-align: center;
+
+    color: #ffffff;
+
+}
+
+.welcome-subtitle{
+
+    display: block;
+
+    width: 100%;
+    max-width: 700px;
+
+    margin: 0 0 32px;
+
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.7;
+
+    text-align: center;
+    color: #cbd5e1;
+}
+
+/*=============================================================================
+    SUGGESTION GRID
+=============================================================================*/
+
+.suggestion-grid{
+
+    width: 100%;
+    max-width: 760px;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin: 0 auto;
+
+    box-sizing: border-box;
+
+}
+
+
+
+/*=============================================================================
+    SUGGESTION CARD
+=============================================================================*/
+
+.suggestion-card{
+
+    width: 100%;
+
+    min-height: 58px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 14px 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 14px;
+
+    background: rgba(255, 255, 255, 0.05);
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+
+}
+
+.suggestion-card i{
+
+    font-size:18px;
+
+    color:var(--primary);
+
+    display:block;
+
+    margin-bottom:10px;
+
+}
+
+.suggestion-card span{
+
+    font-size:14px;
+
+    font-weight:600;
+
+    line-height:1.4;
+
+    margin-bottom:10px;
+
+}
+
+.suggestion-card:hover{
+
+    transform:translateY(-6px);
+
+    border-color:rgba(59,130,246,.5);
+
+    background:linear-gradient(
+        145deg,
+        rgba(37,99,235,.10),
+        rgba(255,255,255,.03)
+    );
+
+    box-shadow:
+
+        0 20px 40px rgba(0,0,0,.3);
+
+}
+
+/*=============================================================================
+    PART 2
+    Chat Area
+    Chat Messages
+    AI Bubble
+    User Bubble
+    Typing
+=============================================================================*/
+
+
+/*=============================================================================
+    CHAT MESSAGES AREA
+=============================================================================*/
+
+
+@keyframes messageFade{
+
+    from{
+
+        opacity:0;
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    AVATAR
+=============================================================================*/
+
+.message-avatar{
+
+    width:46px;
+    height:46px;
+
+    min-width:46px;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:18px;
+
+    color:white;
+
+}
+
+
+
+.ai-avatar{
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+}
+
+
+
+.user-avatar-message{
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #9333ea,
+            #ec4899
+        );
+
+}
+
+
+
+/*=============================================================================
+    MESSAGE CONTENT
+=============================================================================*/
+
+.message-content{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    max-width:75%;
+
+}
+
+
+
+/*=============================================================================
+    HEADER
+=============================================================================*/
+
+.message-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    font-size:12px;
+
+}
+
+
+
+.sender-name{
+
+    font-weight:700;
+
+    color:white;
+
+}
+
+
+
+.message-time{
+
+    color:var(--muted);
+
+}
+
+
+
+/*=============================================================================
+    MESSAGE BUBBLE
+=============================================================================*/
+
+.message-bubble{
+
+    padding:18px 22px;
+
+    border-radius:22px;
+
+    line-height:1.8;
+
+    font-size:15px;
+
+    word-break:break-word;
+
+}
+
+
+
+/*=============================================================================
+    AI MESSAGE
+=============================================================================*/
+
+.ai-bubble{
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.06),
+            rgba(255,255,255,.03)
+        );
+
+    border:
+
+        1px solid rgba(255,255,255,.08);
+
+    border-top-left-radius:6px;
+
+    color:white;
+
+    box-shadow:
+
+        0 10px 30px rgba(0,0,0,.30);
+
+}
+
+
+
+/*=============================================================================
+    USER MESSAGE
+=============================================================================*/
+
+.user-bubble{
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    color:white;
+
+    border-top-right-radius:6px;
+
+    box-shadow:
+
+        0 15px 35px rgba(37,99,235,.35);
+
+}
+
+
+
+/*=============================================================================
+    MARKDOWN
+=============================================================================*/
+
+.ai-bubble strong{
+
+    color:#60a5fa;
+
+}
+
+
+
+.ai-bubble code{
+
+    background:#0f172a;
+
+    padding:3px 7px;
+
+    border-radius:6px;
+
+    font-family:monospace;
+
+}
+
+
+
+.ai-bubble pre{
+
+    background:#020617;
+
+    padding:16px;
+
+    border-radius:14px;
+
+    overflow:auto;
+
+    margin-top:12px;
+
+}
+
+
+
+/*=============================================================================
+    LINKS
+=============================================================================*/
+
+.ai-bubble a{
+
+    color:#38bdf8;
+
+    text-decoration:none;
+
+}
+
+
+
+.ai-bubble a:hover{
+
+    text-decoration:underline;
+
+}
+
+
+
+/*=============================================================================
+    LIST
+=============================================================================*/
+
+.ai-bubble ul{
+
+    margin-left:22px;
+
+}
+
+
+
+.ai-bubble li{
+
+    margin:8px 0;
+
+}
+
+
+
+/*=============================================================================
+    MESSAGE ACTIONS
+=============================================================================*/
+
+.message-actions{
+
+    display:flex;
+
+    gap:8px;
+
+    margin-top:8px;
+
+    opacity:0;
+
+    transition:.25s;
+
+}
+
+
+
+.message:hover .message-actions{
+
+    opacity:1;
+
+}
+
+
+
+.action-btn{
+
+    width:34px;
+    height:34px;
+
+    border:none;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    color:var(--muted);
+
+    background:
+
+        rgba(255,255,255,.05);
+
+    transition:.25s;
+
+}
+
+
+
+.action-btn:hover{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+
+
+/*=============================================================================
+    TYPING
+=============================================================================*/
+
+.typing-container{
+
+    width:100%;
+
+    max-width:1000px;
+
+    margin:auto;
+
+    padding:18px;
+
+}
+
+
+
+.typing-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:12px;
+
+}
+
+
+
+.typing-title{
+
+    font-weight:700;
+
+}
+
+
+
+.typing-status{
+
+    color:var(--muted);
+
+}
+
+
+
+.typing-dots{
+
+    display:flex;
+
+    gap:8px;
+
+}
+
+
+
+.typing-dot{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:#94a3b8;
+
+    animation:typing 1.3s infinite;
+
+}
+
+
+
+.typing-dot:nth-child(2){
+
+    animation-delay:.2s;
+
+}
+
+
+
+.typing-dot:nth-child(3){
+
+    animation-delay:.4s;
+
+}
+
+
+
+@keyframes typing{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+        opacity:.4;
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+        opacity:1;
+
+    }
+
+}
+
+/*=============================================================================
+
+    PART 2
+    -----------------------------------
+
+    CHAT MESSAGES
+    AI MESSAGE
+    USER MESSAGE
+    MESSAGE BUBBLE
+    AVATAR
+    HEADER
+    TIMESTAMP
+    HOVER EFFECT
+    ANIMATIONS
+    MARKDOWN CONTENT STYLING
+    Headings
+    Paragraphs
+    Lists
+    Tables
+    Links
+    Images
+    Blockquotes
+    Inline Code
+    Code Blocks
+    Typing Indicator
+    Thinking Animation
+    Scrollbar
+    Message Action Buttons
+    Fade/Slide Animations
+    Utility Classes
+
+=============================================================================*/
+
+/*=============================================================================
+    CHAT MESSAGES CONTAINER
+=============================================================================*/
+
+.chat-messages{
+     flex: 1;
+
+    width: 100%;
+    max-width: 980px;
+
+    margin: 0 auto;
+
+    padding: 100px 20px 180px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 28px;
+
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scroll-behavior: smooth;
+
+    box-sizing: border-box;
+
+    scrollbar-width: thin
+
+}
+/*=============================================================================
+    MESSAGE
+=============================================================================*/
+
+.message{
+
+    width:100%;
+
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:18px;
+
+    animation:messageFade .35s ease;
+
+}
+
+
+
+/*=============================================================================
+    AI MESSAGE
+=============================================================================*/
+
+.ai-message{
+
+    justify-content:flex-start;
+
+}
+
+
+
+/*=============================================================================
+    USER MESSAGE
+=============================================================================*/
+
+.user-message{
+
+    justify-content:flex-end;
+
+}
+
+
+
+/*=============================================================================
+    MESSAGE AVATAR
+=============================================================================*/
+
+.message-avatar{
+
+    width:48px;
+
+    height:48px;
+
+    min-width:48px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:22px;
+
+    color:#ffffff;
+
+    box-shadow:
+
+        0 12px 30px rgba(0,0,0,.35);
+
+}
+
+
+
+/* AI */
+
+.ai-message .message-avatar{
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+}
+
+
+
+/* USER */
+
+.user-message .message-avatar{
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #ec4899
+        );
+
+}
+
+
+
+/*=============================================================================
+    MESSAGE BODY
+=============================================================================*/
+
+.message-body{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:10px;
+
+    max-width:82%;
+
+}
+
+
+
+/* USER ALIGN */
+
+.user-message .message-body{
+
+    align-items:flex-end;
+
+}
+
+
+
+/*=============================================================================
+    MESSAGE HEADER
+=============================================================================*/
+
+.message-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+
+
+/*=============================================================================
+    SENDER NAME
+=============================================================================*/
+
+.sender-name{
+
+    font-size:15px;
+
+    font-weight:700;
+
+    color:#ffffff;
+
+}
+
+
+
+/*=============================================================================
+    TIMESTAMP
+=============================================================================*/
+
+.message-time{
+
+    font-size:12px;
+
+    color:var(--muted);
+
+    font-weight:500;
+
+}
+
+
+
+/*=============================================================================
+    MESSAGE BUBBLE
+=============================================================================*/
+
+.message-bubble{
+
+    position:relative;
+
+    padding:18px 22px;
+
+    border-radius:22px;
+
+    font-size:15px;
+
+    line-height:1.8;
+
+    word-break:break-word;
+
+    transition:
+
+        transform .25s,
+
+        box-shadow .25s,
+
+        border-color .25s;
+
+}
+
+
+
+/*=============================================================================
+    AI BUBBLE
+=============================================================================*/
+
+.ai-message .message-bubble{
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.06),
+            rgba(255,255,255,.03)
+        );
+
+    border:
+
+        1px solid rgba(255,255,255,.08);
+
+    color:var(--text);
+
+    border-top-left-radius:8px;
+
+    box-shadow:
+
+        0 15px 35px rgba(0,0,0,.28);
+
+}
+
+
+
+/*=============================================================================
+    USER BUBBLE
+=============================================================================*/
+
+.user-message .message-bubble{
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--primary-dark)
+        );
+
+    color:#ffffff;
+
+    border-top-right-radius:8px;
+
+    box-shadow:
+
+        0 18px 38px rgba(37,99,235,.40);
+
+}
+
+
+
+/*=============================================================================
+    MESSAGE HOVER
+=============================================================================*/
+
+.message:hover .message-bubble{
+
+    transform:translateY(-3px);
+
+}
+
+
+
+.ai-message:hover .message-bubble{
+
+    border-color:
+
+        rgba(59,130,246,.45);
+
+    box-shadow:
+
+        0 18px 45px rgba(0,0,0,.35);
+
+}
+
+
+
+.user-message:hover .message-bubble{
+
+    box-shadow:
+
+        0 20px 45px rgba(37,99,235,.55);
+
+}
+
+
+
+/*=============================================================================
+    MESSAGE TEXT
+=============================================================================*/
+
+.message-bubble p{
+
+    margin:0 0 14px;
+
+}
+
+
+
+.message-bubble p:last-child{
+
+    margin-bottom:0;
+
+}
+
+
+
+/*=============================================================================
+    LINKS
+=============================================================================*/
+
+.message-bubble a{
+
+    color:#7dd3fc;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+}
+
+
+
+.message-bubble a:hover{
+
+    text-decoration:underline;
+
+}
+
+
+
+/*=============================================================================
+    MESSAGE SEPARATOR
+=============================================================================*/
+
+.message-separator{
+
+    width:100%;
+
+    height:1px;
+
+    background:
+
+        rgba(255,255,255,.06);
+
+    margin:10px 0;
+
+}
+
+
+
+/*=============================================================================
+    MESSAGE STATUS
+=============================================================================*/
+
+.message-status{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    font-size:12px;
+
+    color:var(--muted);
+
+}
+
+
+
+/*=============================================================================
+    DELIVERY ICON
+=============================================================================*/
+
+.message-status i{
+
+    font-size:13px;
+
+}
+
+
+
+/*=============================================================================
+    FADE ANIMATION
+=============================================================================*/
+
+@keyframes messageFade{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translateY(18px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+            translateY(0);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    SLIDE LEFT
+=============================================================================*/
+
+@keyframes slideLeft{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translateX(-35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+            translateX(0);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    SLIDE RIGHT
+=============================================================================*/
+
+@keyframes slideRight{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translateX(35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+            translateX(0);
+
+    }
+
+}
+
+
+
+.ai-message{
+
+    animation:
+
+        slideLeft .35s ease;
+
+}
+
+
+
+.user-message{
+
+    animation:
+
+        slideRight .35s ease;
+
+}
+
+
+
+/*=============================================================================
+    RESPONSIVE
+=============================================================================*/
+
+@media(max-width:992px){
+
+    .chat-messages{
+
+        max-width:100%;
+
+        padding:25px 20px 170px;
+
+    }
+
+    .message-body{
+
+        max-width:90%;
+
+    }
+
+}
+
+
+
+@media(max-width:768px){
+
+    .message{
+
+        gap:12px;
+
+    }
+
+    .message-avatar{
+
+        width:42px;
+
+        height:42px;
+
+        min-width:42px;
+
+        font-size:18px;
+
+    }
+
+    .message-bubble{
+
+        padding:15px 18px;
+
+        font-size:14px;
+
+        border-radius:18px;
+
+    }
+
+    .sender-name{
+
+        font-size:14px;
+
+    }
+
+}
+
+
+
+@media(max-width:576px){
+
+    .message-body{
+
+        max-width:100%;
+
+    }
+
+    .chat-messages{
+
+        padding:20px 15px 160px;
+
+    }
+
+}
+
+/*=============================================================================
+    MARKDOWN CONTAINER
+=============================================================================*/
+
+.message-text{
+
+    width:100%;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
+    color:var(--text);
+    line-height:1.8;
+    font-size:15px;
+
+}
+
+/*=============================================================================
+    PARAGRAPH
+=============================================================================*/
+
+.message-text p{
+
+    margin:0 0 16px;
+    color:var(--text);
+
+}
+
+.message-text p:last-child{
+
+    margin-bottom:0;
+
+}
+
+/*=============================================================================
+    HEADINGS
+=============================================================================*/
+
+.message-text h1,
+.message-text h2,
+.message-text h3,
+.message-text h4,
+.message-text h5,
+.message-text h6{
+
+    color:var(--white);
+    font-weight:700;
+    line-height:1.35;
+    margin:28px 0 16px;
+
+}
+
+.message-text h1{
+
+    font-size:30px;
+
+}
+
+.message-text h2{
+
+    font-size:26px;
+
+}
+
+.message-text h3{
+
+    font-size:22px;
+
+}
+
+.message-text h4{
+
+    font-size:19px;
+
+}
+
+.message-text h5{
+
+    font-size:17px;
+
+}
+
+.message-text h6{
+
+    font-size:15px;
+
+}
+
+/*=============================================================================
+    STRONG / EMPHASIS
+=============================================================================*/
+
+.message-text strong{
+
+    color:#ffffff;
+    font-weight:700;
+
+}
+
+.message-text em{
+
+    font-style:italic;
+    color:#dbeafe;
+
+}
+
+/*=============================================================================
+    HORIZONTAL LINE
+=============================================================================*/
+
+.message-text hr{
+
+    border:none;
+    height:1px;
+    margin:28px 0;
+    background:rgba(255,255,255,.08);
+
+}
+
+/*=============================================================================
+    LISTS
+=============================================================================*/
+
+.message-text ul,
+.message-text ol{
+
+    margin:18px 0;
+    padding-left:28px;
+
+}
+
+.message-text li{
+
+    margin-bottom:10px;
+    color:var(--text);
+    line-height:1.8;
+
+}
+
+.message-text li::marker{
+
+    color:var(--primary);
+
+}
+
+/*=============================================================================
+    LINKS
+=============================================================================*/
+
+.message-text a{
+
+    color:#60a5fa;
+    text-decoration:none;
+    font-weight:500;
+    transition:.25s;
+
+}
+
+.message-text a:hover{
+
+    color:#93c5fd;
+    text-decoration:underline;
+
+}
+
+/*=============================================================================
+    BLOCKQUOTE
+=============================================================================*/
+
+.message-text blockquote{
+
+    margin:22px 0;
+    padding:18px 22px;
+
+    border-left:4px solid var(--primary);
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(59,130,246,.10),
+            rgba(59,130,246,.03)
+        );
+
+    border-radius:14px;
+
+    color:#dbeafe;
+
+    font-style:italic;
+
+}
+
+/*=============================================================================
+    INLINE CODE
+=============================================================================*/
+
+.message-text code{
+
+    display:inline-block;
+
+    padding:3px 8px;
+
+    border-radius:8px;
+
+    background:#0f172a;
+
+    color:#60a5fa;
+
+    border:1px solid rgba(96,165,250,.18);
+
+    font-family:
+        "Fira Code",
+        "Consolas",
+        monospace;
+
+    font-size:14px;
+
+}
+
+/*=============================================================================
+    CODE BLOCK
+=============================================================================*/
+
+.message-text pre{
+
+    margin:24px 0;
+
+    overflow-x:auto;
+
+    border-radius:18px;
+
+    background:#020617;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.35);
+
+}
+
+.message-text pre code{
+
+    display:block;
+
+    padding:22px;
+
+    border:none;
+
+    background:none;
+
+    color:#e2e8f0;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+    white-space:pre;
+
+}
+
+/*=============================================================================
+    TABLE
+=============================================================================*/
+
+.message-text table{
+
+    width:100%;
+
+    margin:24px 0;
+
+    border-collapse:collapse;
+
+    overflow:hidden;
+
+    border-radius:16px;
+
+    background:#111827;
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.message-text thead{
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+}
+
+.message-text thead th{
+
+    color:white;
+
+    padding:16px;
+
+    text-align:left;
+
+    font-weight:600;
+
+}
+
+.message-text tbody td{
+
+    padding:15px 16px;
+
+    border-top:1px solid rgba(255,255,255,.06);
+
+    color:var(--text);
+
+}
+
+.message-text tbody tr{
+
+    transition:.25s;
+
+}
+
+.message-text tbody tr:hover{
+
+    background:rgba(255,255,255,.04);
+
+}
+
+/*=============================================================================
+    IMAGE
+=============================================================================*/
+
+.message-text img{
+
+    width:100%;
+
+    max-width:700px;
+
+    display:block;
+
+    margin:24px auto;
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.35);
+
+}
+
+/*=============================================================================
+    FIGURE
+=============================================================================*/
+
+.message-text figure{
+
+    margin:28px 0;
+    text-align:center;
+
+}
+
+.message-text figcaption{
+
+    margin-top:10px;
+
+    color:var(--muted);
+
+    font-size:13px;
+
+}
+
+/*=============================================================================
+    KEYBOARD KEY
+=============================================================================*/
+
+.message-text kbd{
+
+    padding:4px 8px;
+
+    border-radius:8px;
+
+    background:#1f2937;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:#ffffff;
+
+    font-size:13px;
+
+    font-family:inherit;
+
+}
+
+/*=============================================================================
+    TEXT SELECTION
+=============================================================================*/
+
+.message-text::selection,
+.message-text *::selection{
+
+    background:rgba(59,130,246,.35);
+    color:#ffffff;
+
+}
+
+/*=============================================================================
+    PART 2.3A
+    Typing Indicator
+    Thinking Animation
+=============================================================================*/
+
+
+/*=============================================================================
+    TYPING CONTAINER
+=============================================================================*/
+
+.typing-container{
+
+    display:none;
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:12px;
+
+    width:max-content;
+
+    max-width:340px;
+
+    margin:25px 0;
+
+    animation:typingFade .35s ease;
+
+}
+
+
+/*=============================================================================
+    SHOW STATE
+=============================================================================*/
+
+.typing-container.show{
+
+    display:flex;
+
+}
+
+
+/*=============================================================================
+    TYPING BUBBLE
+=============================================================================*/
+
+.typing-dots{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:18px 22px;
+
+    border-radius:22px;
+
+    border-top-left-radius:8px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.06),
+            rgba(255,255,255,.03)
+        );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:
+
+        0 15px 35px rgba(0,0,0,.30);
+
+}
+
+
+/*=============================================================================
+    HEADER
+=============================================================================*/
+
+.typing-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    width:100%;
+
+    padding-left:8px;
+
+}
+
+
+.typing-title{
+
+    font-size:14px;
+
+    font-weight:700;
+
+    color:#ffffff;
+
+    letter-spacing:.3px;
+
+}
+
+
+.typing-status{
+
+    font-size:12px;
+
+    color:#94a3b8;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+
+/*=============================================================================
+    LIVE STATUS DOT
+=============================================================================*/
+
+.typing-status::before{
+
+    content:"";
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+
+    box-shadow:
+
+        0 0 10px #22c55e;
+
+    animation:statusPulse 1.6s infinite;
+
+}
+
+
+/*=============================================================================
+    TYPING DOTS
+=============================================================================*/
+
+.typing-dot{
+
+    width:10px;
+
+    height:10px;
+
+    border-radius:50%;
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #60a5fa,
+            #2563eb
+        );
+
+    animation:typingBounce 1.4s infinite ease-in-out;
+
+}
+
+
+.typing-dot:nth-child(2){
+
+    animation-delay:.20s;
+
+}
+
+.typing-dot:nth-child(3){
+
+    animation-delay:.40s;
+
+}
+
+
+/*=============================================================================
+    THINKING TEXT
+=============================================================================*/
+
+.typing-thinking{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    padding-left:8px;
+
+    color:#94a3b8;
+
+    font-size:13px;
+
+    font-weight:500;
+
+}
+
+
+.typing-thinking::before{
+
+    content:"";
+
+    width:14px;
+
+    height:14px;
+
+    border-radius:50%;
+
+    border:2px solid rgba(59,130,246,.30);
+
+    border-top-color:#3b82f6;
+
+    animation:thinkingRotate .9s linear infinite;
+
+}
+
+
+/*=============================================================================
+    AI GLOW
+=============================================================================*/
+
+.typing-container::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:55px;
+
+    height:55px;
+
+    background:
+
+        radial-gradient(
+
+            rgba(59,130,246,.35),
+
+            transparent 70%
+
+        );
+
+    filter:blur(10px);
+
+    z-index:-1;
+
+    animation:glowPulse 2s infinite;
+
+}
+
+
+/*=============================================================================
+    TYPING ANIMATION
+=============================================================================*/
+
+@keyframes typingBounce{
+
+    0%{
+
+        transform:translateY(0);
+
+        opacity:.45;
+
+    }
+
+    30%{
+
+        transform:translateY(-8px);
+
+        opacity:1;
+
+    }
+
+    60%{
+
+        transform:translateY(0);
+
+        opacity:.75;
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+        opacity:.45;
+
+    }
+
+}
+
+
+/*=============================================================================
+    ROTATING THINKING ICON
+=============================================================================*/
+
+@keyframes thinkingRotate{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+
+/*=============================================================================
+    ONLINE STATUS PULSE
+=============================================================================*/
+
+@keyframes statusPulse{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+    50%{
+
+        transform:scale(1.45);
+
+        opacity:.55;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+
+/*=============================================================================
+    AI GLOW EFFECT
+=============================================================================*/
+
+@keyframes glowPulse{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:.45;
+
+    }
+
+    50%{
+
+        transform:scale(1.35);
+
+        opacity:.85;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:.45;
+
+    }
+
+}
+
+
+/*=============================================================================
+    FADE
+=============================================================================*/
+
+@keyframes typingFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/*=============================================================================
+    MOBILE
+=============================================================================*/
+
+@media (max-width:768px){
+
+    .typing-container{
+
+        max-width:90%;
+
+    }
+
+    .typing-dots{
+
+        padding:15px 18px;
+
+    }
+
+    .typing-dot{
+
+        width:8px;
+
+        height:8px;
+
+    }
+
+    .typing-title{
+
+        font-size:13px;
+
+    }
+
+    .typing-status{
+
+        font-size:11px;
+
+    }
+
+}
+
+/*=============================================================================
+    CHAT SCROLLBAR
+=============================================================================*/
+
+.chat-content::-webkit-scrollbar,
+.chat-messages::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+.chat-content::-webkit-scrollbar-track,
+.chat-messages::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+.chat-content::-webkit-scrollbar-thumb,
+.chat-messages::-webkit-scrollbar-thumb{
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(59,130,246,.45),
+            rgba(6,182,212,.45)
+        );
+
+    border-radius:20px;
+
+    border:2px solid transparent;
+
+    background-clip:padding-box;
+
+}
+
+.chat-content::-webkit-scrollbar-thumb:hover,
+.chat-messages::-webkit-scrollbar-thumb:hover{
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(59,130,246,.8),
+            rgba(6,182,212,.8)
+        );
+
+}
+
+.chat-content,
+.chat-messages{
+
+    scrollbar-width:thin;
+    scrollbar-color:rgba(59,130,246,.55) transparent;
+
+}
+
+
+
+/*=============================================================================
+    MESSAGE ACTION AREA
+=============================================================================*/
+
+.message-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:10px;
+
+    margin-top:12px;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transform:translateY(8px);
+
+    transition:
+        opacity .25s ease,
+        transform .25s ease,
+        visibility .25s;
+
+}
+
+.message:hover .message-actions{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:translateY(0);
+
+}
+
+
+
+/*=============================================================================
+    COMMON ACTION BUTTON
+=============================================================================*/
+
+.message-action-btn{
+
+    width:38px;
+
+    height:38px;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:
+        rgba(255,255,255,.05);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    color:#9ca3af;
+
+    font-size:15px;
+
+    transition:
+        background .25s ease,
+        transform .25s ease,
+        color .25s ease,
+        box-shadow .25s ease;
+
+}
+
+.message-action-btn:hover{
+
+    transform:translateY(-3px);
+
+    color:#ffffff;
+
+}
+
+
+
+/*=============================================================================
+    COPY BUTTON
+=============================================================================*/
+
+.copy-btn:hover{
+
+    background:
+        linear-gradient(
+            135deg,
+            #3b82f6,
+            #2563eb
+        );
+
+    box-shadow:
+        0 12px 28px rgba(37,99,235,.35);
+
+}
+
+.copy-btn.copied{
+
+    background:#22c55e;
+
+    color:#ffffff;
+
+    border-color:#22c55e;
+
+}
+
+
+
+/*=============================================================================
+    LIKE BUTTON
+=============================================================================*/
+
+.like-btn:hover{
+
+    background:
+        linear-gradient(
+            135deg,
+            #10b981,
+            #059669
+        );
+
+    box-shadow:
+        0 12px 28px rgba(16,185,129,.35);
+
+}
+
+.like-btn.active{
+
+    background:#10b981;
+
+    color:#ffffff;
+
+    border-color:#10b981;
+
+}
+
+
+
+/*=============================================================================
+    REGENERATE BUTTON
+=============================================================================*/
+
+.regenerate-btn:hover{
+
+    background:
+        linear-gradient(
+            135deg,
+            #8b5cf6,
+            #7c3aed
+        );
+
+    box-shadow:
+        0 12px 28px rgba(124,58,237,.35);
+
+}
+
+.regenerate-btn.loading{
+
+    pointer-events:none;
+
+    opacity:.75;
+
+}
+
+
+
+/*=============================================================================
+    BUTTON ICON
+=============================================================================*/
+
+.message-action-btn i{
+
+    font-size:16px;
+
+    line-height:1;
+
+    pointer-events:none;
+
+}
+
+
+
+/*=============================================================================
+    BUTTON PRESS EFFECT
+=============================================================================*/
+
+.message-action-btn:active{
+
+    transform:scale(.92);
+
+}
+
+
+
+/*=============================================================================
+    ACTION TOOLTIP
+=============================================================================*/
+
+.message-action-btn{
+
+    position:relative;
+
+}
+
+.message-action-btn::after{
+
+    content:attr(data-tooltip);
+
+    position:absolute;
+
+    left:50%;
+
+    bottom:48px;
+
+    transform:
+        translateX(-50%)
+        translateY(8px);
+
+    background:#111827;
+
+    color:#ffffff;
+
+    padding:6px 10px;
+
+    border-radius:8px;
+
+    font-size:12px;
+
+    font-weight:500;
+
+    white-space:nowrap;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:.25s;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.35);
+
+    z-index:100;
+
+}
+
+.message-action-btn:hover::after{
+
+    opacity:1;
+
+    visibility:visible;
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+
+}
+
+
+
+/*=============================================================================
+    MOBILE
+=============================================================================*/
+
+@media (max-width:768px){
+
+    .message-actions{
+
+        opacity:1;
+
+        visibility:visible;
+
+        transform:none;
+
+        gap:8px;
+
+    }
+
+    .message-action-btn{
+
+        width:34px;
+
+        height:34px;
+
+        border-radius:10px;
+
+        font-size:14px;
+
+    }
+
+    .message-action-btn::after{
+
+        display:none;
+
+    }
+
+}
+
+/*=============================================================================
+    FADE IN
+=============================================================================*/
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+.fade-in{
+
+    animation:fadeIn .35s ease forwards;
+
+}
+
+
+/*=============================================================================
+    FADE UP
+=============================================================================*/
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.fade-up{
+
+    animation:fadeUp .45s ease forwards;
+
+}
+
+
+/*=============================================================================
+    SLIDE LEFT
+=============================================================================*/
+
+@keyframes slideLeft{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+.slide-left{
+
+    animation:slideLeft .4s ease forwards;
+
+}
+
+
+/*=============================================================================
+    SLIDE RIGHT
+=============================================================================*/
+
+@keyframes slideRight{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+.slide-right{
+
+    animation:slideRight .4s ease forwards;
+
+}
+
+
+/*=============================================================================
+    SCALE
+=============================================================================*/
+
+@keyframes scaleIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.88);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+.scale-in{
+
+    animation:scaleIn .35s ease;
+
+}
+
+
+/*=============================================================================
+    FLOAT
+=============================================================================*/
+
+@keyframes floating{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-6px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.float{
+
+    animation:floating 3s ease-in-out infinite;
+
+}
+
+
+/*=============================================================================
+    PULSE
+=============================================================================*/
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.05);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+.pulse{
+
+    animation:pulse 1.8s infinite;
+
+}
+
+
+/*=============================================================================
+    GLOW
+=============================================================================*/
+
+@keyframes glow{
+
+    0%{
+
+        box-shadow:0 0 0 rgba(59,130,246,.2);
+
+    }
+
+    50%{
+
+        box-shadow:
+
+            0 0 25px rgba(59,130,246,.45);
+
+    }
+
+    100%{
+
+        box-shadow:0 0 0 rgba(59,130,246,.2);
+
+    }
+
+}
+
+.glow{
+
+    animation:glow 2.5s infinite;
+
+}
+
+
+/*=============================================================================
+    ROTATE
+=============================================================================*/
+
+@keyframes rotate360{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+.rotate{
+
+    animation:rotate360 1.2s linear infinite;
+
+}
+
+
+/*=============================================================================
+    BOUNCE
+=============================================================================*/
+
+@keyframes bounce{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-8px);
+
+    }
+
+}
+
+.bounce{
+
+    animation:bounce 1.6s infinite;
+
+}
+
+
+/*=============================================================================
+    SHAKE
+=============================================================================*/
+
+@keyframes shake{
+
+    0%,100%{
+
+        transform:translateX(0);
+
+    }
+
+    20%{
+
+        transform:translateX(-3px);
+
+    }
+
+    40%{
+
+        transform:translateX(3px);
+
+    }
+
+    60%{
+
+        transform:translateX(-3px);
+
+    }
+
+    80%{
+
+        transform:translateX(3px);
+
+    }
+
+}
+
+.shake{
+
+    animation:shake .4s ease;
+
+}
+
+
+/*=============================================================================
+    HOVER LIFT
+=============================================================================*/
+
+.hover-lift{
+
+    transition:
+
+        transform .25s,
+
+        box-shadow .25s;
+
+}
+
+.hover-lift:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+
+        0 18px 35px rgba(0,0,0,.35);
+
+}
+
+
+/*=============================================================================
+    GLASS
+=============================================================================*/
+
+.glass{
+
+    background:
+
+        rgba(255,255,255,.05);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+
+/*=============================================================================
+    CARD
+=============================================================================*/
+
+.card-ui{
+
+    border-radius:22px;
+
+    background:var(--bg-card);
+
+    border:1px solid var(--border);
+
+    box-shadow:var(--shadow);
+
+}
+
+
+/*=============================================================================
+    FLEX
+=============================================================================*/
+
+.flex{
+
+    display:flex;
+
+}
+
+.flex-column{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.align-center{
+
+    align-items:center;
+
+}
+
+.justify-center{
+
+    justify-content:center;
+
+}
+
+.space-between{
+
+    justify-content:space-between;
+
+}
+
+.flex-wrap{
+
+    flex-wrap:wrap;
+
+}
+
+.gap-5{
+
+    gap:5px;
+
+}
+
+.gap-10{
+
+    gap:10px;
+
+}
+
+.gap-15{
+
+    gap:15px;
+
+}
+
+.gap-20{
+
+    gap:20px;
+
+}
+
+
+/*=============================================================================
+    TEXT
+=============================================================================*/
+
+.text-center{
+
+    text-align:center;
+
+}
+
+.text-left{
+
+    text-align:left;
+
+}
+
+.text-right{
+
+    text-align:right;
+
+}
+
+.text-muted{
+
+    color:var(--muted);
+
+}
+
+.text-primary{
+
+    color:var(--primary);
+
+}
+
+.text-success{
+
+    color:var(--success);
+
+}
+
+.text-white{
+
+    color:white;
+
+}
+
+.font-bold{
+
+    font-weight:700;
+
+}
+
+.font-medium{
+
+    font-weight:600;
+
+}
+
+
+/*=============================================================================
+    WIDTH
+=============================================================================*/
+
+.w-100{
+
+    width:100%;
+
+}
+
+.h-100{
+
+    height:100%;
+
+}
+
+.max-width{
+
+    max-width:1200px;
+
+    margin:auto;
+
+}
+
+
+/*=============================================================================
+    SPACING
+=============================================================================*/
+
+.mt-5{
+
+    margin-top:5px;
+
+}
+
+.mt-10{
+
+    margin-top:10px;
+
+}
+
+.mt-20{
+
+    margin-top:20px;
+
+}
+
+.mt-30{
+
+    margin-top:30px;
+
+}
+
+.mb-10{
+
+    margin-bottom:10px;
+
+}
+
+.mb-20{
+
+    margin-bottom:20px;
+
+}
+
+.mb-30{
+
+    margin-bottom:30px;
+
+}
+
+.p-10{
+
+    padding:10px;
+
+}
+
+.p-15{
+
+    padding:15px;
+
+}
+
+.p-20{
+
+    padding:20px;
+
+}
+
+.p-30{
+
+    padding:30px;
+
+}
+
+
+/*=============================================================================
+    RADIUS
+=============================================================================*/
+
+.round{
+
+    border-radius:50%;
+
+}
+
+.radius-sm{
+
+    border-radius:10px;
+
+}
+
+.radius-md{
+
+    border-radius:16px;
+
+}
+
+.radius-lg{
+
+    border-radius:24px;
+
+}
+
+
+/*=============================================================================
+    SHADOWS
+=============================================================================*/
+
+.shadow{
+
+    box-shadow:var(--shadow);
+
+}
+
+.shadow-light{
+
+    box-shadow:
+
+        0 10px 25px rgba(0,0,0,.2);
+
+}
+
+
+/*=============================================================================
+    HIDDEN
+=============================================================================*/
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.invisible{
+
+    visibility:hidden;
+
+}
+
+.opacity-0{
+
+    opacity:0;
+
+}
+
+.opacity-1{
+
+    opacity:1;
+
+}
+
+
+/*=============================================================================
+    POINTER
+=============================================================================*/
+
+.pointer{
+
+    cursor:pointer;
+
+}
+
+.no-select{
+
+    user-select:none;
+
+}
+
+
+/*=============================================================================
+    TRANSITIONS
+=============================================================================*/
+
+.transition{
+
+    transition:.25s ease;
+
+}
+
+.transition-fast{
+
+    transition:.15s ease;
+
+}
+
+.transition-slow{
+
+    transition:.45s ease;
+
+}
+
+
+/*=============================================================================
+    RESPONSIVE UTILITIES
+=============================================================================*/
+
+@media(max-width:992px){
+
+    .desktop-only{
+
+        display:none !important;
+
+    }
+
+}
+
+@media(min-width:993px){
+
+    .mobile-only{
+
+        display:none !important;
+
+    }
+
+}
+
+/*=============================================================================
+
+    PART 3
+    ------------------------------
+
+    CHAT INPUT AREA
+    Input Container
+    Textarea
+    Attach Button
+    Voice Button
+    Send Button
+    INPUT ANIMATIONS
+    FOCUS EFFECTS
+    BUTTON HOVER
+    LOADING
+    DISABLED STATES
+    Suggestion Chips
+    Footer
+    Floating Shadow
+    Fixed Bottom Input
+    Responsive Design
+    Utilities
+
+=============================================================================*/
+
+
+/*=============================================================================
+    CHAT INPUT AREA
+=============================================================================*/
+
+.chat-input-area{
+
+    position:sticky;
+    bottom:0;
+
+    width:100%;
+
+    padding:22px 34px 28px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(11,18,32,.15),
+            rgba(11,18,32,.96)
+        );
+
+    backdrop-filter:blur(22px);
+
+    border-top:1px solid var(--border);
+
+    z-index:20;
+
+}
+
+
+/*=============================================================================
+    CHAT FORM
+=============================================================================*/
+
+#chatForm{
+
+    width:100%;
+    max-width:1000px;
+
+    margin:auto;
+
+}
+
+
+/*=============================================================================
+    INPUT CONTAINER
+=============================================================================*/
+
+.chat-input-container{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:flex-end;
+
+    gap:14px;
+
+    width:100%;
+
+    min-height:68px;
+
+    padding:10px;
+
+    border-radius:24px;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(24,34,53,.95),
+            rgba(17,24,39,.92)
+        );
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+
+        0 20px 50px rgba(0,0,0,.35);
+
+    transition:
+        .25s ease;
+
+}
+
+
+/*=============================================================================
+    INPUT FOCUS
+=============================================================================*/
+
+.chat-input-container:focus-within{
+
+    border-color:
+
+        rgba(59,130,246,.55);
+
+    box-shadow:
+
+        0 0 0 3px rgba(59,130,246,.12),
+
+        0 25px 60px rgba(0,0,0,.45);
+
+}
+
+
+/*=============================================================================
+    CHAT TEXTAREA
+=============================================================================*/
+
+.chat-input{
+
+    flex:1;
+
+    resize:none;
+
+    border:none;
+
+    outline:none;
+
+    background:transparent;
+
+    color:var(--white);
+
+    font-size:15px;
+
+    font-weight:400;
+
+    line-height:1.7;
+
+    font-family:"Inter",sans-serif;
+
+    min-height:22px;
+
+    max-height:180px;
+
+    overflow-y:auto;
+
+    padding:10px 6px;
+
+}
+
+
+/*=============================================================================
+    PLACEHOLDER
+=============================================================================*/
+
+.chat-input::placeholder{
+
+    color:#7f8ea7;
+
+    font-size:15px;
+
+}
+
+
+/*=============================================================================
+    TEXTAREA SCROLLBAR
+=============================================================================*/
+
+.chat-input::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+.chat-input::-webkit-scrollbar-thumb{
+
+    background:#334155;
+
+    border-radius:20px;
+
+}
+
+.chat-input::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+
+/*=============================================================================
+    COMMON ACTION BUTTON
+=============================================================================*/
+
+.input-action{
+
+    width:46px;
+
+    height:46px;
+
+    flex-shrink:0;
+
+    border:none;
+
+    outline:none;
+
+    cursor:pointer;
+
+    border-radius:15px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:#cbd5e1;
+
+    font-size:19px;
+
+    background:
+
+        rgba(255,255,255,.04);
+
+    border:1px solid rgba(255,255,255,.05);
+
+    transition:.25s;
+
+}
+
+
+/*=============================================================================
+    COMMON HOVER
+=============================================================================*/
+
+.input-action:hover{
+
+    background:
+
+        rgba(59,130,246,.15);
+
+    color:white;
+
+    transform:translateY(-2px);
+
+}
+
+
+/*=============================================================================
+    COMMON ACTIVE
+=============================================================================*/
+
+.input-action:active{
+
+    transform:scale(.92);
+
+}
+
+
+/*=============================================================================
+    ATTACH BUTTON
+=============================================================================*/
+
+.input-action:first-child:hover{
+
+    background:
+
+        rgba(6,182,212,.16);
+
+    color:#22d3ee;
+
+}
+
+
+/*=============================================================================
+    VOICE BUTTON
+=============================================================================*/
+
+.voice-btn{
+
+    position:relative;
+
+}
+
+.voice-btn:hover{
+
+    background:
+
+        rgba(34,197,94,.16);
+
+    color:#4ade80;
+
+}
+
+
+/*=============================================================================
+    SEND BUTTON
+=============================================================================*/
+
+.send-btn{
+
+    width:46px;
+
+    height:46px;
+
+    flex-shrink:0;
+
+    border:none;
+
+    cursor:pointer;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:white;
+
+    font-size:20px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    box-shadow:
+
+        0 12px 35px rgba(37,99,235,.40);
+
+    transition:.28s;
+
+}
+
+
+/*=============================================================================
+    SEND BUTTON HOVER
+=============================================================================*/
+
+.send-btn:hover{
+
+    transform:
+
+        translateY(-3px)
+        scale(1.05);
+
+    box-shadow:
+
+        0 20px 45px rgba(37,99,235,.50);
+
+}
+
+
+/*=============================================================================
+    SEND BUTTON ACTIVE
+=============================================================================*/
+
+.send-btn:active{
+
+    transform:scale(.94);
+
+}
+
+
+/*=============================================================================
+    SEND BUTTON DISABLED
+=============================================================================*/
+
+.send-btn:disabled{
+
+    opacity:.45;
+
+    cursor:not-allowed;
+
+    transform:none;
+
+    box-shadow:none;
+
+}
+
+
+/*=============================================================================
+    BUTTON ICON
+=============================================================================*/
+
+.send-btn i,
+.input-action i{
+
+    pointer-events:none;
+
+}
+
+
+/*=============================================================================
+    MOBILE
+=============================================================================*/
+
+@media(max-width:768px){
+
+.chat-input-area{
+
+    padding:14px;
+
+}
+
+.chat-input-container{
+
+    border-radius:18px;
+
+    gap:10px;
+
+    padding:10px;
+
+}
+
+.chat-input{
+
+    font-size:14px;
+
+}
+
+.input-action{
+
+    width:42px;
+    height:42px;
+
+    border-radius:12px;
+
+    font-size:17px;
+
+}
+
+.send-btn{
+
+    width:48px;
+    height:48px;
+
+    border-radius:14px;
+
+}
+
+}
+
+/*=============================================================================
+    INPUT CONTAINER ANIMATION
+=============================================================================*/
+
+.chat-input-container{
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:
+        all .35s ease;
+
+}
+
+
+/* Animated Border */
+
+.chat-input-container::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:22px;
+
+    padding:1px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(59,130,246,.65),
+            rgba(6,182,212,.65)
+        );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite:xor;
+
+    mask-composite:exclude;
+
+    opacity:0;
+
+    transition:.35s;
+
+}
+
+
+/*=============================================================================
+    INPUT FOCUS
+=============================================================================*/
+
+.chat-input-container:focus-within{
+
+    transform:translateY(-3px);
+
+    background:
+        rgba(24,34,53,.95);
+
+    border-color:
+        rgba(59,130,246,.45);
+
+    box-shadow:
+
+        0 0 0 4px rgba(59,130,246,.08),
+
+        0 18px 40px rgba(0,0,0,.40);
+
+}
+
+
+.chat-input-container:focus-within::before{
+
+    opacity:1;
+
+}
+
+
+/*=============================================================================
+    TEXTAREA ANIMATION
+=============================================================================*/
+
+.chat-input{
+
+    transition:
+
+        color .25s,
+
+        background .25s,
+
+        transform .25s;
+
+}
+
+
+.chat-input:focus{
+
+    transform:translateY(-1px);
+
+}
+
+
+.chat-input::placeholder{
+
+    transition:.25s;
+
+}
+
+
+.chat-input:focus::placeholder{
+
+    opacity:.45;
+
+}
+
+
+/* ==================================================================
+   FILE ATTACHMENT PREVIEW
+================================================================== */
+
+.attachment-preview {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 10px;
+}
+
+
+.attachment-file {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: fit-content;
+    max-width: 100%;
+
+    padding: 10px 14px;
+
+    background: rgba(30, 41, 59, 0.95);
+
+    border: 1px solid rgba(148, 163, 184, 0.20);
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+
+.attachment-icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(37, 99, 235, 0.18);
+
+    color: #60a5fa;
+
+    font-size: 19px;
+
+    flex-shrink: 0;
+}
+
+
+.attachment-details {
+    min-width: 0;
+    flex: 1;
+}
+
+
+.attachment-name {
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #f8fafc;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    max-width: 320px;
+}
+
+
+.attachment-size {
+    margin-top: 3px;
+
+    font-size: 12px;
+
+    color: #94a3b8;
+}
+
+
+.attachment-remove {
+    width: 32px;
+    height: 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: #94a3b8;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+
+.attachment-remove:hover {
+    background: rgba(239, 68, 68, 0.15);
+
+    color: #f87171;
+}
+
+
+.attachment-remove i {
+    font-size: 14px;
+}
+
+/*=============================================================================
+    INPUT BUTTONS
+=============================================================================*/
+
+.input-action{
+
+    transition:
+
+        transform .25s,
+
+        background .25s,
+
+        color .25s,
+
+        box-shadow .25s;
+
+}
+
+
+/* Hover */
+
+.input-action:hover{
+
+    transform:
+
+        translateY(-3px)
+
+        scale(1.06);
+
+}
+
+
+/* Click */
+
+.input-action:active{
+
+    transform:
+
+        scale(.92);
+
+}
+
+
+/*=============================================================================
+    ATTACH BUTTON
+=============================================================================*/
+
+.attach-btn:hover{
+
+    background:#0ea5e9;
+
+    color:white;
+
+    box-shadow:
+
+        0 12px 25px rgba(14,165,233,.35);
+
+}
+
+
+/*=============================================================================
+    VOICE BUTTON
+=============================================================================*/
+
+.voice-btn:hover{
+
+    background:#16a34a;
+
+    color:white;
+
+    box-shadow:
+
+        0 12px 25px rgba(34,197,94,.35);
+
+}
+
+
+/* Active Recording */
+
+.voice-btn.active{
+
+    background:#16a34a;
+
+    color:white;
+
+}
+
+
+.voice-btn.active::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    border-radius:14px;
+
+    border:2px solid rgba(34,197,94,.55);
+
+    animation:voicePulse 1.8s infinite;
+
+}
+
+
+@keyframes voicePulse{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+    100%{
+
+        transform:scale(1.8);
+
+        opacity:0;
+
+    }
+
+}
+
+
+/*=============================================================================
+    SEND BUTTON
+=============================================================================*/
+
+.send-btn{
+
+    transition:
+
+        transform .25s,
+
+        box-shadow .25s,
+
+        filter .25s;
+
+}
+
+
+/* Hover */
+
+.send-btn:hover{
+
+    transform:
+
+        translateY(-4px)
+
+        scale(1.05);
+
+    filter:brightness(1.08);
+
+    box-shadow:
+
+        0 20px 40px rgba(37,99,235,.45);
+
+}
+
+
+/* Click */
+
+.send-btn:active{
+
+    transform:scale(.94);
+
+}
+
+
+/*=============================================================================
+    SEND BUTTON GLOW
+=============================================================================*/
+
+.send-btn::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-3px;
+
+    border-radius:16px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(59,130,246,.35),
+            rgba(6,182,212,.35)
+        );
+
+    filter:blur(14px);
+
+    opacity:0;
+
+    z-index:-1;
+
+    transition:.3s;
+
+}
+
+
+.send-btn:hover::after{
+
+    opacity:1;
+
+}
+
+
+/*=============================================================================
+    BUTTON RIPPLE
+=============================================================================*/
+
+.send-btn,
+.input-action{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+.send-btn::before,
+.input-action::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:0;
+
+    height:0;
+
+    left:50%;
+
+    top:50%;
+
+    border-radius:50%;
+
+    background:
+
+        rgba(255,255,255,.18);
+
+    transform:
+
+        translate(-50%,-50%);
+
+    transition:
+
+        width .5s,
+
+        height .5s;
+
+}
+
+
+.send-btn:active::before,
+.input-action:active::before{
+
+    width:220px;
+
+    height:220px;
+
+}
+
+
+/*=============================================================================
+    LOADING STATE
+=============================================================================*/
+
+.send-btn.loading{
+
+    pointer-events:none;
+
+    cursor:not-allowed;
+
+    opacity:.85;
+
+}
+
+
+.send-btn.loading i{
+
+    display:none;
+
+}
+
+
+.send-btn.loading::before{
+
+    display:none;
+
+}
+
+
+.send-btn.loading::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:20px;
+
+    height:20px;
+
+    border-radius:50%;
+
+    border:
+
+        2px solid rgba(255,255,255,.35);
+
+    border-top-color:#ffffff;
+
+    animation:buttonSpin .8s linear infinite;
+
+    opacity:1;
+
+    filter:none;
+
+    background:none;
+
+    inset:auto;
+
+}
+
+
+@keyframes buttonSpin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+
+/*=============================================================================
+    DISABLED INPUT
+=============================================================================*/
+
+.chat-input:disabled{
+
+    cursor:not-allowed;
+
+    opacity:.65;
+
+}
+
+
+/*=============================================================================
+    DISABLED BUTTONS
+=============================================================================*/
+
+.send-btn:disabled,
+
+.input-action:disabled{
+
+    cursor:not-allowed;
+
+    opacity:.45;
+
+    transform:none;
+
+    box-shadow:none;
+
+    filter:none;
+
+}
+
+
+/*=============================================================================
+    INPUT SHAKE
+=============================================================================*/
+
+.chat-input.error{
+
+    animation:inputShake .35s;
+
+}
+
+
+@keyframes inputShake{
+
+    0%{
+
+        transform:translateX(0);
+
+    }
+
+    25%{
+
+        transform:translateX(-6px);
+
+    }
+
+    50%{
+
+        transform:translateX(6px);
+
+    }
+
+    75%{
+
+        transform:translateX(-4px);
+
+    }
+
+    100%{
+
+        transform:translateX(0);
+
+    }
+
+}
+
+
+/*=============================================================================
+    BUTTON FADE IN
+=============================================================================*/
+
+.send-btn,
+
+.input-action{
+
+    animation:fadeButtons .45s ease;
+
+}
+
+
+@keyframes fadeButtons{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(10px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/*=============================================================================
+    SMOOTH TRANSITIONS
+=============================================================================*/
+
+.chat-input,
+
+.chat-input-container,
+
+.send-btn,
+
+.input-action{
+
+    will-change:
+
+        transform,
+
+        box-shadow,
+
+        opacity;
+
+}
+
+/*=============================================================================
+    SUGGESTION CHIPS
+=============================================================================*/
+
+.input-suggestions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:16px;
+
+}
+
+.suggestion-chip{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:10px 18px;
+
+    border-radius:999px;
+
+    border:1px solid var(--border);
+
+    background:rgba(255,255,255,.04);
+
+    color:var(--text);
+
+    cursor:pointer;
+
+    font-size:14px;
+
+    font-weight:500;
+
+    transition:all .25s ease;
+
+    user-select:none;
+
+}
+
+.suggestion-chip i{
+
+    color:var(--primary);
+
+    font-size:15px;
+
+}
+
+.suggestion-chip:hover{
+
+    background:linear-gradient(
+        135deg,
+        rgba(59,130,246,.15),
+        rgba(6,182,212,.15)
+    );
+
+    border-color:rgba(59,130,246,.35);
+
+    color:#ffffff;
+
+    transform:translateY(-2px);
+
+}
+
+.suggestion-chip:active{
+
+    transform:scale(.97);
+
+}
+
+
+
+/*=============================================================================
+    INPUT FOOTER
+=============================================================================*/
+
+.input-footer{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-top:14px;
+
+    color:var(--muted);
+
+    font-size:12px;
+
+    text-align:center;
+
+    opacity:.85;
+
+}
+
+.input-footer i{
+
+    color:#fbbf24;
+
+}
+
+
+
+/*=============================================================================
+    CHAT INPUT FLOATING EFFECT
+=============================================================================*/
+
+.chat-input-area{
+
+    position:sticky;
+
+    bottom:0;
+
+    left:0;
+
+    width:100%;
+
+    padding:18px 30px 22px;
+
+    background:
+
+        linear-gradient(
+            to top,
+            rgba(11,18,32,.98),
+            rgba(11,18,32,.92),
+            rgba(11,18,32,.25)
+        );
+
+    backdrop-filter:blur(20px);
+
+    z-index:100;
+
+}
+
+.chat-input-area::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+
+    top:-1px;
+
+    transform:translateX(-50%);
+
+    width:90%;
+
+    height:1px;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(59,130,246,.4),
+            transparent
+        );
+
+}
+
+
+
+/*=============================================================================
+    FLOATING INPUT SHADOW
+=============================================================================*/
+
+.chat-input-container{
+
+    box-shadow:
+
+        0 15px 40px rgba(0,0,0,.35),
+
+        0 0 0 1px rgba(255,255,255,.03);
+
+}
+
+.chat-input-container:hover{
+
+    box-shadow:
+
+        0 20px 55px rgba(0,0,0,.45),
+
+        0 0 25px rgba(59,130,246,.08);
+
+}
+
+
+
+/*=============================================================================
+    INPUT AREA FADE ANIMATION
+=============================================================================*/
+
+.chat-input-area{
+
+    animation:inputFade .45s ease;
+
+}
+
+@keyframes inputFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    FLOATING GLOW
+=============================================================================*/
+
+.chat-input-container::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:20px;
+
+    pointer-events:none;
+
+    opacity:0;
+
+    transition:.3s;
+
+    background:
+
+        radial-gradient(
+
+            circle at center,
+
+            rgba(59,130,246,.12),
+
+            transparent 70%
+
+        );
+
+}
+
+.chat-input-container:focus-within::after{
+
+    opacity:1;
+
+}
+
+
+
+/*=============================================================================
+    RESPONSIVE
+=============================================================================*/
+
+@media(max-width:1200px){
+
+    .chat-input-area{
+
+        padding:18px;
+
+    }
+
+}
+
+
+
+@media(max-width:992px){
+
+    .input-suggestions{
+
+        gap:10px;
+
+    }
+
+    .suggestion-chip{
+
+        font-size:13px;
+
+        padding:9px 15px;
+
+    }
+
+}
+
+
+
+@media(max-width:768px){
+
+    .chat-input-area{
+
+        padding:14px;
+
+    }
+
+    .input-footer{
+
+        font-size:11px;
+
+        line-height:1.6;
+
+        padding:0 12px;
+
+    }
+
+    .input-suggestions{
+
+        overflow-x:auto;
+
+        flex-wrap:nowrap;
+
+        padding-bottom:4px;
+
+        scrollbar-width:none;
+
+    }
+
+    .input-suggestions::-webkit-scrollbar{
+
+        display:none;
+
+    }
+
+}
+
+
+
+@media(max-width:600px){
+
+    .chat-input-area{
+
+        padding:10px;
+
+    }
+
+    .suggestion-chip{
+
+        white-space:nowrap;
+
+        padding:9px 14px;
+
+        font-size:12px;
+
+    }
+
+}
+
+
+
+@media(max-width:480px){
+
+    .input-footer{
+
+        display:none;
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    UTILITIES
+=============================================================================*/
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.flex{
+
+    display:flex;
+
+}
+
+.flex-center{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.text-center{
+
+    text-align:center;
+
+}
+
+.w-100{
+
+    width:100%;
+
+}
+
+.mt-10{
+
+    margin-top:10px;
+
+}
+
+.mt-20{
+
+    margin-top:20px;
+
+}
+
+.mb-10{
+
+    margin-bottom:10px;
+
+}
+
+.mb-20{
+
+    margin-bottom:20px;
+
+}
+
+.fade-in{
+
+    animation:fadeIn .35s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+.slide-up{
+
+    animation:slideUp .35s ease;
+
+}
+
+@keyframes slideUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.glass{
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.shadow-primary{
+
+    box-shadow:0 15px 40px rgba(59,130,246,.25);
+
+}
+
+.rounded-xl{
+
+    border-radius:22px;
+
+}
+
+.cursor-pointer{
+
+    cursor:pointer;
+
+}
+
+.transition{
+
+    transition:all .3s ease;
+
+}
+
+.no-select{
+
+    user-select:none;
+
+}
+
+.overflow-hidden{
+
+    overflow:hidden;
+
+}
+
+/*=============================================================================
+
+    PART 4
+    ------------------------------
+
+    SIDEBAR ANIMATION
+    COLLAPSE
+    PAGE LOADING
+    WELCOME FADE
+    RESPONSIVE LAYOUT
+    Tablet • Mobile • Small Devices
+    GLASSMORPHISM
+    UTILITIES
+    SCROLLBAR
+    PREMIUM POLISH
+    FINAL POLISH
+    PREMIUM ANIMATIONS
+
+=============================================================================*/
+
+
+
+/*=============================================================================
+    GLOBAL TRANSITIONS
+=============================================================================*/
+
+.chat-sidebar,
+.chat-main,
+.chat-header,
+.chat-content,
+.chat-input-area,
+.sidebar-item,
+.history-item,
+.user-card,
+.suggestion-card,
+.new-chat-btn,
+.logout-btn,
+.sidebar-toggle{
+
+    transition:
+        width .35s ease,
+        min-width .35s ease,
+        margin .35s ease,
+        padding .35s ease,
+        transform .30s ease,
+        opacity .30s ease,
+        background .30s ease,
+        color .30s ease,
+        border-color .30s ease,
+        box-shadow .30s ease;
+
+}
+
+
+
+/*=============================================================================
+    SIDEBAR OPEN ANIMATION
+=============================================================================*/
+
+.chat-sidebar{
+
+    animation:sidebarOpen .45s ease;
+
+}
+
+@keyframes sidebarOpen{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(-35px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    SIDEBAR COLLAPSED
+=============================================================================*/
+
+.chat-sidebar.collapsed{
+
+    width:90px;
+
+    min-width:90px;
+
+}
+
+.chat-sidebar.collapsed .sidebar-title,
+.chat-sidebar.collapsed .sidebar-subtitle,
+.chat-sidebar.collapsed .history-title,
+.chat-sidebar.collapsed .history-list,
+.chat-sidebar.collapsed .user-info,
+.chat-sidebar.collapsed .logout-btn span,
+.chat-sidebar.collapsed .new-chat-btn span,
+.chat-sidebar.collapsed .sidebar-item span{
+
+    opacity:0;
+
+    visibility:hidden;
+
+    width:0;
+
+    overflow:hidden;
+
+}
+
+.chat-sidebar.collapsed .sidebar-item{
+
+    justify-content:center;
+
+}
+
+.chat-sidebar.collapsed .sidebar-icon{
+
+    margin:0;
+
+    font-size:22px;
+
+}
+
+.chat-sidebar.collapsed .new-chat-btn{
+
+    justify-content:center;
+
+}
+
+.chat-sidebar.collapsed .logout-btn{
+
+    justify-content:center;
+
+}
+
+
+
+/*=============================================================================
+    MAIN CONTENT EXPAND
+=============================================================================*/
+
+.chat-main{
+
+    width:calc(100% - 300px);
+
+}
+
+.chat-sidebar.collapsed + .chat-main{
+
+    width:calc(100% - 90px);
+
+}
+
+
+
+/*=============================================================================
+    SIDEBAR ITEM ANIMATION
+=============================================================================*/
+
+.sidebar-item{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.sidebar-item::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.08),
+            transparent
+        );
+
+    transform:translateX(-120%);
+
+}
+
+.sidebar-item:hover::before{
+
+    animation:itemGlow .8s ease;
+
+}
+
+@keyframes itemGlow{
+
+    to{
+
+        transform:translateX(120%);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    NEW CHAT BUTTON GLOW
+=============================================================================*/
+
+.new-chat-btn{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.new-chat-btn::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+        linear-gradient(
+            120deg,
+            transparent,
+            rgba(255,255,255,.28),
+            transparent
+        );
+
+    transform:translateX(-150%);
+
+}
+
+.new-chat-btn:hover::after{
+
+    animation:buttonGlow .8s linear;
+
+}
+
+@keyframes buttonGlow{
+
+    to{
+
+        transform:translateX(150%);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    USER CARD HOVER
+=============================================================================*/
+
+.user-card:hover{
+
+    transform:translateY(-4px);
+
+    border-color:
+
+        rgba(59,130,246,.45);
+
+    box-shadow:
+
+        0 15px 40px rgba(37,99,235,.20);
+
+}
+
+
+
+/*=============================================================================
+    HISTORY ITEM EFFECT
+=============================================================================*/
+
+.history-item{
+
+    position:relative;
+
+}
+
+.history-item:hover{
+
+    transform:translateX(6px);
+
+}
+
+
+
+/*=============================================================================
+    CHAT HEADER APPEAR
+=============================================================================*/
+
+.chat-header {
+    animation: headerDrop .55s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,.20);
+}
+
+@keyframes headerDrop{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(-25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    CHAT CONTENT FADE
+=============================================================================*/
+
+.chat-content{
+
+    animation:contentFade .7s ease;
+
+}
+
+@keyframes contentFade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    WELCOME SCREEN
+=============================================================================*/
+
+.welcome-screen{
+
+    animation:welcomeZoom .7s ease;
+
+}
+
+@keyframes welcomeZoom{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+            translateY(25px)
+
+            scale(.95);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+            translateY(0)
+
+            scale(1);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    WELCOME HIDE
+=============================================================================*/
+
+.welcome-screen.hide{
+
+    animation:welcomeHide .45s forwards;
+
+}
+
+@keyframes welcomeHide{
+
+    from{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+    to{
+
+        opacity:0;
+
+        transform:
+
+            translateY(-30px)
+
+            scale(.95);
+
+        visibility:hidden;
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    CHAT AREA SHOW
+=============================================================================*/
+
+.chat-messages.show{
+
+    display:flex !important;
+
+    flex-direction:column;
+
+    animation:chatAppear .45s ease;
+
+}
+
+@keyframes chatAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(20px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    PAGE LOADER
+=============================================================================*/
+
+.page-loading{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:
+
+        rgba(11,18,32,.95);
+
+    backdrop-filter:blur(10px);
+
+    z-index:99999;
+
+}
+
+.loader-circle{
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:50%;
+
+    border:4px solid rgba(255,255,255,.08);
+
+    border-top-color:var(--primary);
+
+    animation:loaderSpin 1s linear infinite;
+
+}
+
+@keyframes loaderSpin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    AI STATUS PULSE
+=============================================================================*/
+
+.ai-status{
+
+    animation:statusPulse 2s infinite;
+
+}
+
+@keyframes statusPulse{
+
+    0%{
+
+        box-shadow:
+
+            0 0 0 rgba(34,197,94,.5);
+
+    }
+
+    70%{
+
+        box-shadow:
+
+            0 0 18px rgba(34,197,94,1);
+
+    }
+
+    100%{
+
+        box-shadow:
+
+            0 0 0 rgba(34,197,94,.2);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    SIDEBAR TOGGLE
+=============================================================================*/
+
+.sidebar-toggle:hover{
+
+    transform:rotate(180deg);
+
+}
+
+
+
+/*=============================================================================
+    GLASS ENHANCEMENT
+=============================================================================*/
+
+.chat-sidebar,
+.chat-header,
+.chat-input-area{
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+}
+
+
+
+/*=============================================================================
+    PREMIUM SHADOWS
+=============================================================================*/
+
+.chat-sidebar{
+
+    box-shadow:
+
+        6px 0 35px rgba(0,0,0,.35);
+
+}
+
+
+/*=============================================================================
+    LARGE LAPTOP
+    1400px
+=============================================================================*/
+
+@media (max-width:1400px){
+
+    .chat-sidebar{
+
+        width:280px;
+        min-width:280px;
+
+    }
+
+    .chat-content{
+
+        padding:35px;
+
+    }
+
+    .welcome-title{
+
+        font-size:38px;
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    LAPTOP
+    1200px
+=============================================================================*/
+
+@media (max-width:1200px){
+
+    .chat-sidebar{
+
+        width:260px;
+        min-width:260px;
+
+    }
+
+    .chat-header{
+
+        padding:0 22px;
+
+    }
+
+    .chat-content{
+
+        padding:28px;
+
+    }
+
+    .welcome-logo{
+
+        width:90px;
+        height:90px;
+        font-size:45px;
+
+    }
+
+    .welcome-title{
+
+        font-size:34px;
+
+    }
+
+    .suggestion-grid{
+
+        grid-template-columns:repeat(2,1fr);
+
+        gap:16px;
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    TABLET
+    992px
+=============================================================================*/
+
+@media (max-width:992px){
+
+    .chat-sidebar{
+
+        position:fixed;
+
+        left:0;
+        top:0;
+
+        z-index:1000;
+
+        transform:translateX(-100%);
+
+        width:300px;
+
+        height:100vh;
+
+        transition:.35s ease;
+
+    }
+
+    .chat-sidebar.active{
+
+        transform:translateX(0);
+
+    }
+
+    .chat-main{
+
+        width:100%;
+
+    }
+
+    .chat-header{
+
+        padding:0 18px;
+
+    }
+
+    .header-title{
+
+        font-size:18px;
+
+    }
+
+    .header-description{
+
+        font-size:12px;
+
+    }
+
+    .chat-content{
+
+        padding:24px;
+
+    }
+
+    .welcome-title{
+
+        font-size:30px;
+
+    }
+
+    .welcome-subtitle{
+
+        font-size:15px;
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    SMALL TABLET
+    768px
+=============================================================================*/
+
+@media (max-width:768px){
+
+    .chat-header{
+
+        height:68px;
+
+        padding:0 16px;
+
+    }
+
+    .sidebar-toggle{
+
+        width:42px;
+        height:42px;
+
+    }
+
+    .header-title{
+
+        font-size:17px;
+
+    }
+
+    .header-description{
+
+        display:none;
+
+    }
+
+    .chat-content{
+
+        padding:20px;
+
+    }
+
+    .welcome-logo{
+
+        width:78px;
+        height:78px;
+
+        font-size:38px;
+
+    }
+
+    .welcome-title{
+
+        font-size:28px;
+
+    }
+
+    .welcome-subtitle{
+
+        font-size:14px;
+
+        line-height:1.7;
+
+    }
+
+    .suggestion-grid{
+
+        grid-template-columns:1fr;
+
+        gap:14px;
+
+    }
+
+    .suggestion-card{
+
+        padding:18px;
+
+    }
+
+    .suggestion-card span{
+
+        font-size:15px;
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    MOBILE
+    576px
+=============================================================================*/
+
+@media (max-width:576px){
+
+    .chat-sidebar{
+
+        width:280px;
+
+    }
+
+    .chat-header{
+
+        padding:0 14px;
+
+    }
+
+    .chat-content{
+
+        padding:18px;
+
+    }
+
+    .welcome-title{
+
+        font-size:24px;
+
+    }
+
+    .welcome-subtitle{
+
+        font-size:13px;
+
+    }
+
+    .welcome-logo{
+
+        width:70px;
+        height:70px;
+
+        font-size:34px;
+
+    }
+
+    .suggestion-card{
+
+        padding:16px;
+
+        border-radius:16px;
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    EXTRA SMALL MOBILE
+    420px
+=============================================================================*/
+
+@media (max-width:420px){
+
+    .chat-header{
+
+        height:62px;
+
+    }
+
+    .header-title{
+
+        font-size:16px;
+
+    }
+
+    .welcome-title{
+
+        font-size:22px;
+
+    }
+
+    .welcome-subtitle{
+
+        font-size:12px;
+
+    }
+
+    .welcome-logo{
+
+        width:62px;
+        height:62px;
+
+        font-size:30px;
+
+        border-radius:18px;
+
+    }
+
+    .chat-content{
+
+        padding:14px;
+
+    }
+
+    .suggestion-card{
+
+        padding:15px;
+
+    }
+
+    .suggestion-card i{
+
+        font-size:22px;
+
+    }
+
+    .suggestion-card span{
+
+        font-size:14px;
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    LANDSCAPE PHONE
+=============================================================================*/
+
+@media (max-height:650px){
+
+    .welcome-screen{
+
+        padding:15px 0;
+
+    }
+
+    .welcome-logo{
+
+        width:70px;
+        height:70px;
+
+        font-size:34px;
+
+        margin-bottom:18px;
+
+    }
+
+    .welcome-title{
+
+        font-size:26px;
+
+        margin-top:12px;
+
+    }
+
+    .welcome-subtitle{
+
+        margin:12px auto 24px;
+
+    }
+
+    .suggestion-grid{
+
+        gap:12px;
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    RESPONSIVE SPACING
+=============================================================================*/
+
+@media (max-width:768px){
+
+    .sidebar-brand{
+
+        margin-bottom:20px;
+
+    }
+
+    .sidebar-menu{
+
+        gap:8px;
+
+    }
+
+    .sidebar-item{
+
+        padding:12px 14px;
+
+    }
+
+    .history-item{
+
+        padding:11px 13px;
+
+    }
+
+    .user-card{
+
+        padding:14px;
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    HIDE SCROLLBAR ON MOBILE
+=============================================================================*/
+
+@media (max-width:768px){
+
+    ::-webkit-scrollbar{
+
+        width:5px;
+
+        height:5px;
+
+    }
+
+}
+
+/*=============================================================================
+    GLASS EFFECT
+=============================================================================*/
+
+.glass{
+
+    background:rgba(255,255,255,.05);
+
+    backdrop-filter:blur(22px);
+
+    -webkit-backdrop-filter:blur(22px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+
+        0 8px 32px rgba(0,0,0,.25);
+
+}
+
+
+
+/*=============================================================================
+    GLASS CARD
+=============================================================================*/
+
+.glass-card{
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.06),
+            rgba(255,255,255,.02)
+        );
+
+    backdrop-filter:blur(24px);
+
+    -webkit-backdrop-filter:blur(24px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:22px;
+
+    box-shadow:
+
+        0 20px 45px rgba(0,0,0,.35);
+
+}
+
+
+
+/*=============================================================================
+    PREMIUM BORDER
+=============================================================================*/
+
+.premium-border{
+
+    position:relative;
+
+}
+
+.premium-border::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    border-radius:inherit;
+
+    padding:1px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(59,130,246,.6),
+            rgba(6,182,212,.3),
+            rgba(255,255,255,.08)
+        );
+
+    -webkit-mask:
+
+        linear-gradient(#fff 0 0) content-box,
+
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite:xor;
+
+    mask-composite:exclude;
+
+    pointer-events:none;
+
+}
+
+
+
+/*=============================================================================
+    GLOW EFFECT
+=============================================================================*/
+
+.glow{
+
+    box-shadow:
+
+        0 0 0 rgba(59,130,246,0),
+
+        0 0 25px rgba(59,130,246,.18),
+
+        0 0 55px rgba(6,182,212,.12);
+
+}
+
+
+
+/*=============================================================================
+    SOFT SHADOW
+=============================================================================*/
+
+.shadow-soft{
+
+    box-shadow:
+
+        0 10px 25px rgba(0,0,0,.25);
+
+}
+
+
+
+/*=============================================================================
+    LARGE SHADOW
+=============================================================================*/
+
+.shadow-large{
+
+    box-shadow:
+
+        0 25px 60px rgba(0,0,0,.45);
+
+}
+
+
+
+/*=============================================================================
+    HOVER LIFT
+=============================================================================*/
+
+.hover-lift{
+
+    transition:
+
+        transform .30s ease,
+
+        box-shadow .30s ease;
+
+}
+
+.hover-lift:hover{
+
+    transform:
+
+        translateY(-6px);
+
+    box-shadow:
+
+        0 25px 50px rgba(0,0,0,.35);
+
+}
+
+
+
+/*=============================================================================
+    HOVER SCALE
+=============================================================================*/
+
+.hover-scale{
+
+    transition:
+
+        transform .25s ease;
+
+}
+
+.hover-scale:hover{
+
+    transform:scale(1.03);
+
+}
+
+
+
+/*=============================================================================
+    ICON CIRCLE
+=============================================================================*/
+
+.icon-circle{
+
+    width:46px;
+
+    height:46px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:
+
+        rgba(59,130,246,.12);
+
+    color:var(--primary);
+
+}
+
+
+
+/*=============================================================================
+    DIVIDER
+=============================================================================*/
+
+.divider{
+
+    width:100%;
+
+    height:1px;
+
+    background:
+
+        rgba(255,255,255,.08);
+
+}
+
+
+
+/*=============================================================================
+    SCROLLBAR
+=============================================================================*/
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+    height:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:
+
+        linear-gradient(
+            180deg,
+            #334155,
+            #475569
+        );
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:
+
+        linear-gradient(
+            180deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+}
+
+
+
+/*=============================================================================
+    CHAT SCROLLBAR
+=============================================================================*/
+
+.chat-content::-webkit-scrollbar,
+
+.chat-messages::-webkit-scrollbar,
+
+.history-list::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+.chat-content::-webkit-scrollbar-thumb,
+
+.chat-messages::-webkit-scrollbar-thumb,
+
+.history-list::-webkit-scrollbar-thumb{
+
+    background:#334155;
+
+    border-radius:20px;
+
+}
+
+.chat-content::-webkit-scrollbar-thumb:hover,
+
+.chat-messages::-webkit-scrollbar-thumb:hover,
+
+.history-list::-webkit-scrollbar-thumb:hover{
+
+    background:var(--primary);
+
+}
+
+
+
+/*=============================================================================
+    TEXT SELECTION
+=============================================================================*/
+
+::selection{
+
+    background:rgba(59,130,246,.35);
+
+    color:#ffffff;
+
+}
+
+
+
+/*=============================================================================
+    FOCUS RING
+=============================================================================*/
+
+:focus-visible{
+
+    outline:2px solid rgba(59,130,246,.65);
+
+    outline-offset:2px;
+
+}
+
+
+
+/*=============================================================================
+    TRANSITIONS
+=============================================================================*/
+
+button,
+
+a,
+
+input,
+
+textarea,
+
+.sidebar-item,
+
+.history-item,
+
+.suggestion-card,
+
+.send-btn,
+
+.input-action{
+
+    transition:
+
+        all .28s ease;
+
+}
+
+
+
+/*=============================================================================
+    IMAGE
+=============================================================================*/
+
+img{
+
+    max-width:100%;
+
+    display:block;
+
+}
+
+
+
+/*=============================================================================
+    LINK
+=============================================================================*/
+
+a{
+
+    text-decoration:none;
+
+    color:inherit;
+
+}
+
+
+
+/*=============================================================================
+    DISABLED
+=============================================================================*/
+
+button:disabled{
+
+    cursor:not-allowed;
+
+    opacity:.55;
+
+    transform:none;
+
+}
+
+
+
+/*=============================================================================
+    LOADING STATE
+=============================================================================*/
+
+.loading{
+
+    pointer-events:none;
+
+    opacity:.75;
+
+}
+
+
+
+/*=============================================================================
+    HIDDEN
+=============================================================================*/
+
+.hidden{
+
+    display:none !important;
+
+}
+
+
+
+/*=============================================================================
+    FLEX UTILITIES
+=============================================================================*/
+
+.flex{
+
+    display:flex;
+
+}
+
+.flex-center{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.flex-between{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.flex-column{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+
+/*=============================================================================
+    SPACING UTILITIES
+=============================================================================*/
+
+.mt-10{margin-top:10px;}
+
+.mt-20{margin-top:20px;}
+
+.mt-30{margin-top:30px;}
+
+.mb-10{margin-bottom:10px;}
+
+.mb-20{margin-bottom:20px;}
+
+.mb-30{margin-bottom:30px;}
+
+.p-10{padding:10px;}
+
+.p-20{padding:20px;}
+
+.p-30{padding:30px;}
+
+
+
+/*=============================================================================
+    RADIUS UTILITIES
+=============================================================================*/
+
+.radius-sm{
+
+    border-radius:12px;
+
+}
+
+.radius-md{
+
+    border-radius:18px;
+
+}
+
+.radius-lg{
+
+    border-radius:24px;
+
+}
+
+
+
+/*=============================================================================
+    BLUR BACKGROUND
+=============================================================================*/
+
+.blur-bg{
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+}
+
+
+
+/*=============================================================================
+    PREMIUM BACKGROUND
+=============================================================================*/
+
+.premium-bg{
+
+    background:
+
+        radial-gradient(circle at top right,
+            rgba(59,130,246,.08),
+            transparent 35%),
+
+        radial-gradient(circle at bottom left,
+            rgba(6,182,212,.05),
+            transparent 35%),
+
+        var(--bg);
+
+}
+
+/*=============================================================================
+    GLOBAL TRANSITIONS
+=============================================================================*/
+
+*{
+    transition:
+        background-color .25s ease,
+        color .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease;
+}
+
+
+/*=============================================================================
+    BUTTON HOVER
+=============================================================================*/
+
+button,
+.sidebar-item,
+.history-item,
+.suggestion-card,
+.logout-btn,
+.new-chat-btn{
+
+    will-change:transform;
+
+}
+
+button:hover,
+.sidebar-item:hover,
+.history-item:hover,
+.suggestion-card:hover{
+
+    transform:translateY(-3px);
+
+}
+
+
+
+/*=============================================================================
+    GLASS HOVER
+=============================================================================*/
+
+.glass{
+
+    background:rgba(255,255,255,.04);
+
+    backdrop-filter:blur(18px);
+
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:20px;
+
+}
+
+
+
+/*=============================================================================
+    PREMIUM BORDER
+=============================================================================*/
+
+.glow-border{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.glow-border::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-2px;
+
+    border-radius:inherit;
+
+    background:
+
+    linear-gradient(
+        120deg,
+        rgba(59,130,246,.45),
+        rgba(6,182,212,.25),
+        rgba(59,130,246,.45)
+    );
+
+    z-index:-1;
+
+    filter:blur(16px);
+
+    opacity:0;
+
+    transition:.4s;
+
+}
+
+.glow-border:hover::before{
+
+    opacity:1;
+
+}
+
+
+
+/*=============================================================================
+    CARD SHADOW
+=============================================================================*/
+
+.shadow-xl{
+
+    box-shadow:
+
+        0 20px 50px rgba(0,0,0,.35);
+
+}
+
+
+
+/*=============================================================================
+    INPUT FOCUS
+=============================================================================*/
+
+.chat-input:focus{
+
+    caret-color:#60a5fa;
+
+}
+
+
+
+/*=============================================================================
+    LINK
+=============================================================================*/
+
+a{
+
+    transition:.25s;
+
+}
+
+a:hover{
+
+    color:#60a5fa;
+
+}
+
+
+
+/*=============================================================================
+    ICON ANIMATION
+=============================================================================*/
+
+.sidebar-icon i,
+.header-left i,
+.message-avatar i{
+
+    transition:.3s;
+
+}
+
+.sidebar-item:hover i{
+
+    transform:scale(1.15);
+
+}
+
+
+
+/*=============================================================================
+    SEND BUTTON
+=============================================================================*/
+
+.send-btn{
+
+    overflow:hidden;
+
+    position:relative;
+
+}
+
+.send-btn::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:100%;
+
+    height:100%;
+
+    left:-120%;
+
+    top:0;
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        transparent,
+
+        rgba(255,255,255,.35),
+
+        transparent
+
+    );
+
+}
+
+.send-btn:hover::after{
+
+    left:120%;
+
+    transition:.8s;
+
+}
+
+
+
+/*=============================================================================
+    CHAT BUBBLE EFFECT
+=============================================================================*/
+
+.message-bubble{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.message-bubble::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+
+    linear-gradient(
+
+        transparent,
+
+        rgba(255,255,255,.03)
+
+    );
+
+    pointer-events:none;
+
+}
+
+
+
+/*=============================================================================
+    SCROLLBAR
+=============================================================================*/
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+    height:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#101826;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    border-radius:30px;
+
+    background:
+
+    linear-gradient(
+
+        #2563eb,
+
+        #06b6d4
+
+    );
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:
+
+    linear-gradient(
+
+        #3b82f6,
+
+        #22d3ee
+
+    );
+
+}
+
+
+
+/*=============================================================================
+    TEXT SELECTION
+=============================================================================*/
+
+::selection{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+
+
+/*=============================================================================
+    LOADING PULSE
+=============================================================================*/
+
+.loading-pulse{
+
+    animation:pulseGlow 1.8s infinite;
+
+}
+
+@keyframes pulseGlow{
+
+    0%{
+
+        opacity:.5;
+
+        transform:scale(.98);
+
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:scale(1.02);
+
+    }
+
+    100%{
+
+        opacity:.5;
+
+        transform:scale(.98);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    FADE UP
+=============================================================================*/
+
+.fade-up{
+
+    animation:fadeUp .5s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(25px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    FADE IN
+=============================================================================*/
+
+.fade-in{
+
+    animation:fadeIn .4s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    SCALE IN
+=============================================================================*/
+
+.scale-in{
+
+    animation:scaleIn .35s ease;
+
+}
+
+@keyframes scaleIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.92);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    FLOAT
+=============================================================================*/
+
+.float{
+
+    animation:floatAnimation 4s ease-in-out infinite;
+
+}
+
+@keyframes floatAnimation{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-10px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    SPIN
+=============================================================================*/
+
+.spin{
+
+    animation:spin .9s linear infinite;
+
+}
+
+@keyframes spin{
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    SHIMMER
+=============================================================================*/
+
+.shimmer{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.shimmer::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-100%;
+
+    width:60%;
+
+    height:100%;
+
+    background:
+
+        linear-gradient(
+
+            90deg,
+
+            transparent,
+
+            rgba(255,255,255,.18),
+
+            transparent
+
+        );
+
+}
+
+.shimmer:hover::before{
+
+    animation:shimmer 1.1s;
+
+}
+
+@keyframes shimmer{
+
+    to{
+
+        left:160%;
+
+    }
+
+}
+
+
+
+/*=============================================================================
+    SOFT SHADOW
+=============================================================================*/
+
+.soft-shadow{
+
+    box-shadow:
+
+        0 12px 30px rgba(0,0,0,.22);
+
+}
+
+
+
+/*=============================================================================
+    LARGE SHADOW
+=============================================================================*/
+
+.deep-shadow{
+
+    box-shadow:
+
+        0 25px 70px rgba(0,0,0,.40);
+
+}
+
+
+
+/*=============================================================================
+    PREMIUM GRADIENT TEXT
+=============================================================================*/
+
+.gradient-text{
+
+    background:
+
+    linear-gradient(
+
+        90deg,
+
+        #3b82f6,
+
+        #22d3ee
+
+    );
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+}
+
+
+
+/*=============================================================================
+    HIDE ELEMENT
+=============================================================================*/
+
+.hidden{
+
+    display:none !important;
+
+}
+
+
+
+/*=============================================================================
+    FLEX UTILITIES
+=============================================================================*/
+
+.flex-center{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.flex-between{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+
+
+/*=============================================================================
+    REDUCED MOTION
+=============================================================================*/
+
+@media (prefers-reduced-motion:reduce){
+
+    *{
+
+        animation:none !important;
+
+        transition:none !important;
+
+        scroll-behavior:auto !important;
+
+    }
+
+}

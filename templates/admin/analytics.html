@@ -1,0 +1,1671 @@
+{% extends "admin/base.html" %}
+
+
+{% block title %}
+    Registrations | SmartEnrollAI Admin
+{% endblock %}
+
+
+{% block extra_css %}
+
+<style>
+
+    /* =========================================================
+        REGISTRATIONS PAGE
+    ========================================================== */
+
+    .registrations-page {
+        width: 100%;
+    }
+
+
+    /* =========================================================
+        PAGE HEADER
+    ========================================================== */
+
+    .registrations-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+    }
+
+
+    .registrations-title-section {
+        min-width: 0;
+    }
+
+
+    .registrations-title {
+        margin: 0;
+        color: #111827;
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: -0.8px;
+    }
+
+
+    .registrations-subtitle {
+        margin: 8px 0 0;
+        color: #6b7280;
+        font-size: 14px;
+    }
+
+
+    .registration-total-box {
+        min-width: 150px;
+        padding: 14px 18px;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        background: #ffffff;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+    }
+
+
+    .registration-total-label {
+        display: block;
+        margin-bottom: 4px;
+        color: #9ca3af;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
+    .registration-total-value {
+        display: block;
+        color: #2563eb;
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1;
+    }
+
+
+    /* =========================================================
+        MAIN CARD
+    ========================================================== */
+
+    .registrations-card {
+        overflow: hidden;
+        border: 1px solid #e5e7eb;
+        border-radius: 18px;
+        background: #ffffff;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+    }
+
+
+    /* =========================================================
+        FILTER SECTION
+    ========================================================== */
+
+    .registration-filters {
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) 220px 200px auto;
+        gap: 14px;
+        align-items: end;
+        padding: 22px 24px;
+        border-bottom: 1px solid #eef2f7;
+        background: #ffffff;
+    }
+
+
+    .filter-group {
+        min-width: 0;
+    }
+
+
+    .filter-label {
+        display: block;
+        margin-bottom: 8px;
+        color: #374151;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+
+    .search-wrapper {
+        position: relative;
+    }
+
+
+    .search-icon {
+        position: absolute;
+        top: 50%;
+        left: 14px;
+        transform: translateY(-50%);
+        color: #9ca3af;
+        font-size: 15px;
+        pointer-events: none;
+    }
+
+
+    .filter-input,
+    .filter-select {
+        width: 100%;
+        height: 44px;
+        padding: 0 14px;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        outline: none;
+        background: #ffffff;
+        color: #374151;
+        font-size: 13px;
+        transition:
+            border-color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+
+    .search-input {
+        padding-left: 40px;
+    }
+
+
+    .filter-input:focus,
+    .filter-select:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+    }
+
+
+    .clear-filter-button {
+        height: 44px;
+        padding: 0 18px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        background: #f8fafc;
+        color: #4b5563;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+            background 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+
+    .clear-filter-button:hover {
+        border-color: #cbd5e1;
+        background: #f1f5f9;
+    }
+
+
+    /* =========================================================
+        TABLE INFO
+    ========================================================== */
+
+    .table-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 24px;
+        border-bottom: 1px solid #f1f5f9;
+        background: #fafafa;
+    }
+
+
+    .table-result-text {
+        margin: 0;
+        color: #6b7280;
+        font-size: 13px;
+    }
+
+
+    .table-result-text strong {
+        color: #111827;
+        font-weight: 700;
+    }
+
+
+    /* =========================================================
+        TABLE
+    ========================================================== */
+
+    .registrations-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+
+    .registrations-table {
+        width: 100%;
+        min-width: 1180px;
+        margin: 0;
+        border-collapse: collapse;
+    }
+
+
+    .registrations-table thead th {
+        padding: 15px 16px;
+        border-bottom: 1px solid #e5e7eb;
+        background: #f8fafc;
+        color: #6b7280;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+
+    .registrations-table tbody td {
+        padding: 17px 16px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #374151;
+        font-size: 13px;
+        vertical-align: middle;
+    }
+
+
+    .registrations-table tbody tr {
+        transition: background 0.2s ease;
+    }
+
+
+    .registrations-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+
+    .registrations-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+
+    /* =========================================================
+        STUDENT CELL
+    ========================================================== */
+
+    .student-info {
+        min-width: 160px;
+    }
+
+
+    .student-name {
+        display: block;
+        max-width: 190px;
+        overflow: hidden;
+        color: #111827;
+        font-size: 13px;
+        font-weight: 700;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+
+    .student-email {
+        display: block;
+        max-width: 210px;
+        overflow: hidden;
+        margin-top: 4px;
+        color: #9ca3af;
+        font-size: 11px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+
+    /* =========================================================
+        REGISTRATION ID
+    ========================================================== */
+
+    .registration-id {
+        display: inline-flex;
+        align-items: center;
+        padding: 6px 10px;
+        border-radius: 8px;
+        background: #eff6ff;
+        color: #2563eb;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+
+    /* =========================================================
+        TEXT COLUMNS
+    ========================================================== */
+
+    .cell-text {
+        max-width: 190px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+
+    .cell-muted {
+        color: #6b7280;
+    }
+
+
+    /* =========================================================
+        STATUS BADGES
+    ========================================================== */
+
+    .status-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 86px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: capitalize;
+        white-space: nowrap;
+    }
+
+
+    .status-completed,
+    .status-complete,
+    .status-success,
+    .status-successful {
+        background: #ecfdf5;
+        color: #059669;
+    }
+
+
+    .status-pending,
+    .status-in-progress {
+        background: #fffbeb;
+        color: #d97706;
+    }
+
+
+    .status-rejected,
+    .status-failed,
+    .status-cancelled {
+        background: #fef2f2;
+        color: #dc2626;
+    }
+
+
+    .status-default {
+        background: #f3f4f6;
+        color: #6b7280;
+    }
+
+
+    /* =========================================================
+        DATE
+    ========================================================== */
+
+    .registration-date {
+        color: #4b5563;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+
+    /* =========================================================
+        EMPTY STATE
+    ========================================================== */
+
+    .empty-state {
+        display: none;
+        min-height: 360px;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+
+    .empty-state.show {
+        display: flex;
+    }
+
+
+    .empty-state-content {
+        max-width: 380px;
+    }
+
+
+    .empty-state-icon {
+        width: 72px;
+        height: 72px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+        border-radius: 50%;
+        background: #f1f5f9;
+        color: #94a3b8;
+        font-size: 30px;
+    }
+
+
+    .empty-state-title {
+        margin: 0;
+        color: #374151;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+
+    .empty-state-text {
+        margin: 8px 0 0;
+        color: #9ca3af;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+
+    /* =========================================================
+        NO DATA STATE
+    ========================================================== */
+
+    .no-registration-data {
+        min-height: 360px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        text-align: center;
+    }
+
+
+    /* =========================================================
+        RESPONSIVE
+    ========================================================== */
+
+    @media (max-width: 1100px) {
+
+        .registration-filters {
+            grid-template-columns:
+                minmax(220px, 1fr)
+                minmax(180px, 1fr);
+        }
+
+
+        .clear-filter-button {
+            width: 100%;
+        }
+
+    }
+
+
+    @media (max-width: 700px) {
+
+        .registrations-header {
+            flex-direction: column;
+        }
+
+
+        .registration-total-box {
+            width: 100%;
+        }
+
+
+        .registration-filters {
+            grid-template-columns: 1fr;
+        }
+
+
+        .table-toolbar {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+    }
+
+
+    @media (max-width: 576px) {
+
+        .registrations-title {
+            font-size: 26px;
+        }
+
+
+        .registration-filters,
+        .table-toolbar {
+            padding-right: 18px;
+            padding-left: 18px;
+        }
+
+    }
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+{% set program_options = [] %}
+{% set status_options = [] %}
+
+
+{% for registration in registrations %}
+
+    {% set program = registration.get("program", "") %}
+
+    {% if program and program not in program_options %}
+
+        {% set _ = program_options.append(program) %}
+
+    {% endif %}
+
+
+    {% set status = registration.get("status", "") %}
+
+    {% if status and status not in status_options %}
+
+        {% set _ = status_options.append(status) %}
+
+    {% endif %}
+
+{% endfor %}
+
+
+<div class="registrations-page">
+
+
+    <!-- ======================================================
+        PAGE HEADER
+    ======================================================= -->
+
+    <div class="registrations-header">
+
+        <div class="registrations-title-section">
+
+            <h1 class="registrations-title">
+
+                Registrations
+
+            </h1>
+
+
+            <p class="registrations-subtitle">
+
+                View and manage student internship registrations.
+
+            </p>
+
+        </div>
+
+
+        <div class="registration-total-box">
+
+            <span class="registration-total-label">
+
+                Total Registrations
+
+            </span>
+
+
+            <span class="registration-total-value">
+
+                {{ total_registrations }}
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================================
+        MAIN REGISTRATION CARD
+    ======================================================= -->
+
+    <section class="registrations-card">
+
+
+        <!-- ==================================================
+            SEARCH + FILTERS
+        =================================================== -->
+
+        <div class="registration-filters">
+
+
+            <!-- SEARCH -->
+
+            <div class="filter-group">
+
+                <label
+                    class="filter-label"
+                    for="registrationSearch"
+                >
+
+                    Search
+
+                </label>
+
+
+                <div class="search-wrapper">
+
+                    <i
+                        class="bi bi-search search-icon"
+                    ></i>
+
+
+                    <input
+                        type="search"
+                        id="registrationSearch"
+                        class="filter-input search-input"
+                        placeholder="Search student, email, college..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- PROGRAM FILTER -->
+
+            <div class="filter-group">
+
+                <label
+                    class="filter-label"
+                    for="programFilter"
+                >
+
+                    Program
+
+                </label>
+
+
+                <select
+                    id="programFilter"
+                    class="filter-select"
+                >
+
+                    <option value="">
+
+                        All Programs
+
+                    </option>
+
+
+                    {% for program in program_options|sort %}
+
+                        <option
+                            value="{{ program|lower }}"
+                        >
+
+                            {{ program }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- STATUS FILTER -->
+
+            <div class="filter-group">
+
+                <label
+                    class="filter-label"
+                    for="statusFilter"
+                >
+
+                    Status
+
+                </label>
+
+
+                <select
+                    id="statusFilter"
+                    class="filter-select"
+                >
+
+                    <option value="">
+
+                        All Statuses
+
+                    </option>
+
+
+                    {% for status in status_options|sort %}
+
+                        <option
+                            value="{{ status|lower }}"
+                        >
+
+                            {{ status|title }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- CLEAR FILTERS -->
+
+            <div class="filter-group">
+
+                <label
+                    class="filter-label"
+                >
+
+                    &nbsp;
+
+                </label>
+
+
+                <button
+                    type="button"
+                    id="clearFiltersButton"
+                    class="clear-filter-button"
+                >
+
+                    <i
+                        class="bi bi-arrow-counterclockwise me-1"
+                    ></i>
+
+                    Clear
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================================================
+            RESULT INFORMATION
+        =================================================== -->
+
+        <div class="table-toolbar">
+
+            <p
+                class="table-result-text"
+            >
+
+                Showing
+
+                <strong
+                    id="visibleRegistrationCount"
+                >
+
+                    {{ total_registrations }}
+
+                </strong>
+
+                of
+
+                <strong>
+
+                    {{ total_registrations }}
+
+                </strong>
+
+                registrations
+
+            </p>
+
+
+            <span
+                class="table-result-text"
+            >
+
+                <i
+                    class="bi bi-funnel me-1"
+                ></i>
+
+                Search and filters update automatically
+
+            </span>
+
+        </div>
+
+
+        <!-- ==================================================
+            REGISTRATIONS TABLE
+        =================================================== -->
+
+        {% if registrations %}
+
+            <div
+                class="registrations-table-wrapper"
+                id="registrationsTableWrapper"
+            >
+
+                <table
+                    class="registrations-table"
+                >
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+
+                                Registration ID
+
+                            </th>
+
+                            <th>
+
+                                Student
+
+                            </th>
+
+                            <th>
+
+                                Phone
+
+                            </th>
+
+                            <th>
+
+                                College
+
+                            </th>
+
+                            <th>
+
+                                Course
+
+                            </th>
+
+                            <th>
+
+                                Program
+
+                            </th>
+
+                            <th>
+
+                                Status
+
+                            </th>
+
+                            <th>
+
+                                Registration Date
+
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody
+                        id="registrationsTableBody"
+                    >
+
+
+                        {% for registration in registrations %}
+
+
+                            {% set registration_id =
+                                registration.get(
+                                    "registration_id",
+                                    registration.get(
+                                        "id",
+                                        "N/A"
+                                    )
+                                )
+                            %}
+
+
+                            {% set student_name =
+                                registration.get(
+                                    "full_name",
+                                    registration.get(
+                                        "student_name",
+                                        registration.get(
+                                            "name",
+                                            "Unknown Student"
+                                        )
+                                    )
+                                )
+                            %}
+
+
+                            {% set email =
+                                registration.get(
+                                    "email",
+                                    "Not provided"
+                                )
+                            %}
+
+
+                            {% set phone =
+                                registration.get(
+                                    "phone",
+                                    registration.get(
+                                        "mobile",
+                                        registration.get(
+                                            "phone_number",
+                                            "Not provided"
+                                        )
+                                    )
+                                )
+                            %}
+
+
+                            {% set college =
+                                registration.get(
+                                    "college",
+                                    registration.get(
+                                        "college_name",
+                                        "Not provided"
+                                    )
+                                )
+                            %}
+
+
+                            {% set course =
+                                registration.get(
+                                    "course",
+                                    registration.get(
+                                        "education",
+                                        "Not provided"
+                                    )
+                                )
+                            %}
+
+
+                            {% set program =
+                                registration.get(
+                                    "program",
+                                    "Not selected"
+                                )
+                            %}
+
+
+                            {% set status =
+                                registration.get(
+                                    "status",
+                                    "Unknown"
+                                )
+                            %}
+
+
+                            {% set registration_date =
+                                registration.get(
+                                    "created_at",
+                                    registration.get(
+                                        "registration_date",
+                                        registration.get(
+                                            "registered_at",
+                                            registration.get(
+                                                "timestamp",
+                                                registration.get(
+                                                    "date",
+                                                    ""
+                                                )
+                                            )
+                                        )
+                                    )
+                                )
+                            %}
+
+
+                            {% set search_text = (
+                                registration_id|string
+                                ~ " "
+                                ~ student_name|string
+                                ~ " "
+                                ~ email|string
+                                ~ " "
+                                ~ phone|string
+                                ~ " "
+                                ~ college|string
+                                ~ " "
+                                ~ course|string
+                                ~ " "
+                                ~ program|string
+                                ~ " "
+                                ~ status|string
+                            )|lower %}
+
+
+                            {% set status_class =
+                                status|string|lower
+                                |replace(" ", "-")
+                            %}
+
+
+                            <tr
+                                class="registration-row"
+                                data-search="{{ search_text }}"
+                                data-program="{{ program|string|lower }}"
+                                data-status="{{ status|string|lower }}"
+                            >
+
+
+                                <!-- REGISTRATION ID -->
+
+                                <td>
+
+                                    <span
+                                        class="registration-id"
+                                    >
+
+                                        {{ registration_id }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- STUDENT -->
+
+                                <td>
+
+                                    <div
+                                        class="student-info"
+                                    >
+
+                                        <span
+                                            class="student-name"
+                                            title="{{ student_name }}"
+                                        >
+
+                                            {{ student_name }}
+
+                                        </span>
+
+
+                                        <span
+                                            class="student-email"
+                                            title="{{ email }}"
+                                        >
+
+                                            {{ email }}
+
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+
+                                <!-- PHONE -->
+
+                                <td>
+
+                                    <span
+                                        class="cell-text cell-muted"
+                                    >
+
+                                        {{ phone }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- COLLEGE -->
+
+                                <td>
+
+                                    <span
+                                        class="cell-text"
+                                        title="{{ college }}"
+                                    >
+
+                                        {{ college }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- COURSE -->
+
+                                <td>
+
+                                    <span
+                                        class="cell-text"
+                                        title="{{ course }}"
+                                    >
+
+                                        {{ course }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- PROGRAM -->
+
+                                <td>
+
+                                    <span
+                                        class="cell-text"
+                                        title="{{ program }}"
+                                    >
+
+                                        {{ program }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- STATUS -->
+
+                                <td>
+
+                                    <span
+                                        class="
+                                            status-badge
+                                            status-{{ status_class }}
+                                        "
+                                    >
+
+                                        {{ status|title }}
+
+                                    </span>
+
+                                </td>
+
+
+                                <!-- REGISTRATION DATE -->
+
+                                <td>
+
+                                    <span
+                                        class="registration-date"
+                                        data-date="{{ registration_date }}"
+                                    >
+
+                                        {{ registration_date or "N/A" }}
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- ==================================================
+                FILTER EMPTY STATE
+            =================================================== -->
+
+            <div
+                class="empty-state"
+                id="filterEmptyState"
+            >
+
+                <div
+                    class="empty-state-content"
+                >
+
+                    <div
+                        class="empty-state-icon"
+                    >
+
+                        <i
+                            class="bi bi-search"
+                        ></i>
+
+                    </div>
+
+
+                    <h2
+                        class="empty-state-title"
+                    >
+
+                        No matching registrations
+
+                    </h2>
+
+
+                    <p
+                        class="empty-state-text"
+                    >
+
+                        Try changing your search text or
+                        clearing the active filters.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        {% else %}
+
+
+            <!-- ==================================================
+                NO REGISTRATION DATA
+            =================================================== -->
+
+            <div
+                class="no-registration-data"
+            >
+
+                <div
+                    class="empty-state-content"
+                >
+
+                    <div
+                        class="empty-state-icon"
+                    >
+
+                        <i
+                            class="bi bi-people"
+                        ></i>
+
+                    </div>
+
+
+                    <h2
+                        class="empty-state-title"
+                    >
+
+                        No registrations available
+
+                    </h2>
+
+
+                    <p
+                        class="empty-state-text"
+                    >
+
+                        Student registrations will appear here
+                        after users complete the registration process.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+    "use strict";
+
+
+    /* =========================================================
+        REGISTRATIONS PAGE
+    ========================================================== */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+
+            /* =================================================
+                ELEMENTS
+            ================================================== */
+
+            const searchInput = document.getElementById(
+                "registrationSearch"
+            );
+
+            const programFilter = document.getElementById(
+                "programFilter"
+            );
+
+            const statusFilter = document.getElementById(
+                "statusFilter"
+            );
+
+            const clearFiltersButton = document.getElementById(
+                "clearFiltersButton"
+            );
+
+            const registrationRows = Array.from(
+                document.querySelectorAll(
+                    ".registration-row"
+                )
+            );
+
+            const visibleRegistrationCount = document.getElementById(
+                "visibleRegistrationCount"
+            );
+
+            const filterEmptyState = document.getElementById(
+                "filterEmptyState"
+            );
+
+            const registrationsTableWrapper = document.getElementById(
+                "registrationsTableWrapper"
+            );
+
+
+            /* =================================================
+                FORMAT REGISTRATION DATES
+            ================================================== */
+
+            function formatRegistrationDates() {
+
+                const dateElements = document.querySelectorAll(
+                    ".registration-date"
+                );
+
+
+                dateElements.forEach(
+                    function (element) {
+
+                        const rawDate = element.dataset.date;
+
+                        if (!rawDate) {
+
+                            return;
+
+                        }
+
+
+                        const parsedDate = new Date(
+                            rawDate.replace(
+                                " ",
+                                "T"
+                            )
+                        );
+
+
+                        if (
+                            Number.isNaN(
+                                parsedDate.getTime()
+                            )
+                        ) {
+
+                            return;
+
+                        }
+
+
+                        element.textContent = (
+                            parsedDate.toLocaleDateString(
+                                "en-IN",
+                                {
+                                    day: "numeric",
+                                    month: "short",
+                                    year: "numeric"
+                                }
+                            )
+                        );
+
+                    }
+                );
+
+            }
+
+
+            /* =================================================
+                APPLY FILTERS
+            ================================================== */
+
+            function applyFilters() {
+
+                const searchValue = (
+                    searchInput
+                        ? searchInput.value
+                            .trim()
+                            .toLowerCase()
+                        : ""
+                );
+
+
+                const selectedProgram = (
+                    programFilter
+                        ? programFilter.value
+                            .trim()
+                            .toLowerCase()
+                        : ""
+                );
+
+
+                const selectedStatus = (
+                    statusFilter
+                        ? statusFilter.value
+                            .trim()
+                            .toLowerCase()
+                        : ""
+                );
+
+
+                let visibleCount = 0;
+
+
+                registrationRows.forEach(
+                    function (row) {
+
+                        const rowSearch = (
+                            row.dataset.search || ""
+                        );
+
+                        const rowProgram = (
+                            row.dataset.program || ""
+                        );
+
+                        const rowStatus = (
+                            row.dataset.status || ""
+                        );
+
+
+                        const matchesSearch = (
+                            !searchValue
+                            ||
+                            rowSearch.includes(
+                                searchValue
+                            )
+                        );
+
+
+                        const matchesProgram = (
+                            !selectedProgram
+                            ||
+                            rowProgram === selectedProgram
+                        );
+
+
+                        const matchesStatus = (
+                            !selectedStatus
+                            ||
+                            rowStatus === selectedStatus
+                        );
+
+
+                        const isVisible = (
+
+                            matchesSearch
+                            &&
+                            matchesProgram
+                            &&
+                            matchesStatus
+
+                        );
+
+
+                        row.style.display = (
+                            isVisible
+                                ? ""
+                                : "none"
+                        );
+
+
+                        if (isVisible) {
+
+                            visibleCount++;
+
+                        }
+
+                    }
+                );
+
+
+                /* =============================================
+                    UPDATE RESULT COUNT
+                ============================================== */
+
+                if (visibleRegistrationCount) {
+
+                    visibleRegistrationCount.textContent = (
+                        visibleCount
+                    );
+
+                }
+
+
+                /* =============================================
+                    SHOW / HIDE EMPTY STATE
+                ============================================== */
+
+                if (
+                    registrationRows.length > 0
+                    &&
+                    visibleCount === 0
+                ) {
+
+                    if (registrationsTableWrapper) {
+
+                        registrationsTableWrapper.style.display =
+                            "none";
+
+                    }
+
+
+                    if (filterEmptyState) {
+
+                        filterEmptyState.classList.add(
+                            "show"
+                        );
+
+                    }
+
+                }
+
+                else {
+
+                    if (registrationsTableWrapper) {
+
+                        registrationsTableWrapper.style.display =
+                            "";
+
+                    }
+
+
+                    if (filterEmptyState) {
+
+                        filterEmptyState.classList.remove(
+                            "show"
+                        );
+
+                    }
+
+                }
+
+            }
+
+
+            /* =================================================
+                CLEAR FILTERS
+            ================================================== */
+
+            function clearFilters() {
+
+                if (searchInput) {
+
+                    searchInput.value = "";
+
+                }
+
+
+                if (programFilter) {
+
+                    programFilter.value = "";
+
+                }
+
+
+                if (statusFilter) {
+
+                    statusFilter.value = "";
+
+                }
+
+
+                applyFilters();
+
+            }
+
+
+            /* =================================================
+                EVENT LISTENERS
+            ================================================== */
+
+            if (searchInput) {
+
+                searchInput.addEventListener(
+                    "input",
+                    applyFilters
+                );
+
+            }
+
+
+            if (programFilter) {
+
+                programFilter.addEventListener(
+                    "change",
+                    applyFilters
+                );
+
+            }
+
+
+            if (statusFilter) {
+
+                statusFilter.addEventListener(
+                    "change",
+                    applyFilters
+                );
+
+            }
+
+
+            if (clearFiltersButton) {
+
+                clearFiltersButton.addEventListener(
+                    "click",
+                    clearFilters
+                );
+
+            }
+
+
+            /* =================================================
+                INITIALIZE
+            ================================================== */
+
+            formatRegistrationDates();
+
+            applyFilters();
+
+        }
+    );
+
+</script>
+
+{% endblock %}

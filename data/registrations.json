@@ -1,0 +1,18 @@
+[
+    {
+        "registration_id": "SEA-00001",
+        "full_name": "Himanshu Chavda",
+        "email": "himu@gmail.com",
+        "phone": "9223042323",
+        "college": "merchant engineering college",
+        "course": "Computer Engineering",
+        "program": "Data Science",
+        "skills": [
+            "machine learning",
+            "python",
+            "sql"
+        ],
+        "status": "Registered",
+        "created_at": "2026-08-10 01:14:58"
+    }
+]

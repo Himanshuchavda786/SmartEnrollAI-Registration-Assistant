@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+            SmartEnrollAI Admin
+        {% endblock %}
+    </title>
+
+    <!-- ================================================================
+         FONT AWESOME
+    ================================================================= -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+
+    <!-- ================================================================
+         ADMIN CSS
+    ================================================================= -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/admin.css') }}"
+    >
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+
+<body>
+
+    <!-- ================================================================
+         ADMIN LAYOUT
+    ================================================================= -->
+
+    <div class="admin-layout">
+
+
+        <!-- ============================================================
+             SIDEBAR
+        ============================================================= -->
+
+        <aside
+            class="admin-sidebar"
+            id="adminSidebar"
+        >
+
+
+            <!-- ========================================================
+                 BRAND
+            ========================================================= -->
+
+            <div class="admin-sidebar-brand">
+
+                <div class="admin-brand-icon">
+
+                    <i class="fa-solid fa-robot"></i>
+
+                </div>
+
+
+                <div class="admin-brand-text">
+
+                    <h2 class="admin-brand-title">
+                        SmartEnrollAI
+                    </h2>
+
+                    <p class="admin-brand-subtitle">
+                        Admin Panel
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ========================================================
+                 NAVIGATION
+            ========================================================= -->
+
+            <nav class="admin-sidebar-nav">
+
+
+                <div class="admin-nav-section">
+
+                    <span class="admin-nav-label">
+                        Main
+                    </span>
+
+
+                    <ul class="admin-nav-list">
+
+
+                        <!-- DASHBOARD -->
+
+                        <li>
+
+                            <a
+                                href="{{ url_for('admin.dashboard') }}"
+                                class="admin-nav-link
+                                {% if active_page == 'dashboard' %}
+                                    active
+                                {% endif %}"
+                            >
+
+                                <i class="fa-solid fa-chart-line"></i>
+
+                                <span>
+                                    Dashboard
+                                </span>
+
+                            </a>
+
+                        </li>
+
+
+                        <!-- REGISTRATIONS -->
+
+                        <li>
+
+                            <a
+                                href="{{ url_for('admin.registrations') }}"
+                                class="admin-nav-link
+                                {% if active_page == 'registrations' %}
+                                    active
+                                {% endif %}"
+                            >
+
+                                <i class="fa-solid fa-users"></i>
+
+                                <span>
+                                    Registrations
+                                </span>
+
+                            </a>
+
+                        </li>
+
+
+                        <!-- ANALYTICS -->
+
+                        <li>
+
+                            <a
+                                href="{{ url_for('admin.analytics') }}"
+                                class="admin-nav-link
+                                {% if active_page == 'analytics' %}
+                                    active
+                                {% endif %}"
+                            >
+
+                                <i class="fa-solid fa-chart-pie"></i>
+
+                                <span>
+                                    Analytics
+                                </span>
+
+                            </a>
+
+                        </li>
+
+
+                    </ul>
+
+                </div>
+
+
+                <div class="admin-nav-section">
+
+                    <span class="admin-nav-label">
+                        System
+                    </span>
+
+
+                    <ul class="admin-nav-list">
+
+                        <li>
+
+                            <a
+                                href="{{ url_for('auth.login') }}"
+                                class="admin-nav-link"
+                            >
+
+                                <i class="fa-solid fa-right-from-bracket"></i>
+
+                                <span>
+                                    Back to Login
+                                </span>
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+            </nav>
+
+
+            <!-- ========================================================
+                 SIDEBAR FOOTER
+            ========================================================= -->
+
+            <div class="admin-sidebar-footer">
+
+                <div class="admin-user-card">
+
+
+                    <div class="admin-user-avatar">
+
+                        AD
+
+                    </div>
+
+
+                    <div class="admin-user-details">
+
+                        <p class="admin-user-name">
+                            Administrator
+                        </p>
+
+                        <p class="admin-user-role">
+                            SmartEnrollAI Admin
+                        </p>
+
+                    </div>
+
+
+                    <a
+                        href="{{ url_for('auth.login') }}"
+                        class="admin-logout-button"
+                        title="Logout"
+                    >
+
+                        <i class="fa-solid fa-right-from-bracket"></i>
+
+                    </a>
+
+
+                </div>
+
+            </div>
+
+
+        </aside>
+
+
+        <!-- ============================================================
+             MAIN CONTENT
+        ============================================================= -->
+
+        <main class="admin-main">
+
+
+            <!-- ========================================================
+                 TOP HEADER
+            ========================================================= -->
+
+            <header class="admin-header">
+
+
+                <div class="admin-header-left">
+
+
+                    <button
+                        type="button"
+                        class="admin-mobile-toggle"
+                        id="adminMobileToggle"
+                        aria-label="Toggle navigation"
+                    >
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+
+                    <span class="admin-page-breadcrumb">
+
+                        {% if active_page == "dashboard" %}
+
+                            Dashboard
+
+                        {% elif active_page == "registrations" %}
+
+                            Registrations
+
+                        {% elif active_page == "analytics" %}
+
+                            Analytics
+
+                        {% else %}
+
+                            Admin Panel
+
+                        {% endif %}
+
+                    </span>
+
+
+                </div>
+
+
+                <div class="admin-header-right">
+
+                    <a
+                        href="{{ url_for('admin.dashboard') }}"
+                        class="admin-header-action"
+                        title="Dashboard"
+                    >
+
+                        <i class="fa-solid fa-house"></i>
+
+                    </a>
+
+
+                </div>
+
+
+            </header>
+
+
+            <!-- ========================================================
+                 PAGE CONTENT
+            ========================================================= -->
+
+            <div class="admin-content">
+
+                {% block content %}
+                {% endblock %}
+
+            </div>
+
+
+        </main>
+
+
+    </div>
+
+
+    <!-- ================================================================
+         MOBILE SIDEBAR JAVASCRIPT
+    ================================================================= -->
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                const toggle = document.getElementById(
+                    "adminMobileToggle"
+                );
+
+                const sidebar = document.getElementById(
+                    "adminSidebar"
+                );
+
+
+                if (
+                    toggle &&
+                    sidebar
+                ) {
+
+                    toggle.addEventListener(
+                        "click",
+                        function () {
+
+                            sidebar.classList.toggle(
+                                "show"
+                            );
+
+                        }
+                    );
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+
+</html>

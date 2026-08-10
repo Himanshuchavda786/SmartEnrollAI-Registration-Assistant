@@ -1,0 +1,1829 @@
+/*=============================================================================
+    SmartEnrollAI
+    AI Registration Assistant
+
+    File : style.css
+    Part : 1
+    Global Styles + Layout + Cards
+
+    Author : Himanshu Chavda
+=============================================================================*/
+
+
+/*=============================================================================
+    Google Font
+=============================================================================*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+
+/*=============================================================================
+    CSS Variables
+=============================================================================*/
+
+:root{
+
+    --primary:#2563EB;
+    --primary-dark:#1D4ED8;
+    --primary-light:#DBEAFE;
+
+    --secondary:#6366F1;
+
+    --success:#10B981;
+    --warning:#F59E0B;
+    --danger:#EF4444;
+
+    --dark:#111827;
+    --gray-dark:#374151;
+    --gray:#6B7280;
+    --gray-light:#E5E7EB;
+
+    --white:#FFFFFF;
+
+    --background:#F5F7FB;
+
+    --card-bg:rgba(255,255,255,.92);
+
+    --shadow-sm:0 4px 12px rgba(0,0,0,.08);
+
+    --shadow-md:0 12px 35px rgba(37,99,235,.12);
+
+    --shadow-lg:0 25px 60px rgba(0,0,0,.15);
+
+    --radius:18px;
+
+    --transition:.30s ease;
+
+}
+
+
+/*=============================================================================
+    Reset
+=============================================================================*/
+
+*{
+
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    min-height:100vh;
+
+    font-family:"Inter",sans-serif;
+
+    color:var(--dark);
+
+    background:linear-gradient(
+            135deg,
+            #EFF6FF 0%,
+            #F8FAFC 40%,
+            #FFFFFF 100%
+    );
+
+    overflow-x:hidden;
+
+    position:relative;
+
+}
+
+
+/*=============================================================================
+    Typography
+=============================================================================*/
+
+h1,h2,h3,h4,h5,h6{
+
+    color:var(--dark);
+
+    font-weight:700;
+
+}
+
+p{
+
+    color:var(--gray);
+
+    line-height:1.6;
+
+}
+
+a{
+
+    text-decoration:none;
+
+    transition:var(--transition);
+
+}
+
+img{
+
+    max-width:100%;
+
+}
+
+
+/*=============================================================================
+    Login Page Layout
+=============================================================================*/
+
+.login-container{
+
+    width:100%;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:40px 20px;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+/*=============================================================================
+    Signup Page Layout
+=============================================================================*/
+
+.signup-page{
+
+    width:100%;
+
+    min-height:100vh;
+
+    padding:60px 20px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+/*=============================================================================
+    Background Blur Circles
+=============================================================================*/
+
+.background-circle{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    filter:blur(90px);
+
+    z-index:0;
+
+    opacity:.45;
+
+}
+
+.circle-one{
+
+    width:320px;
+
+    height:320px;
+
+    background:#60A5FA;
+
+    top:-90px;
+
+    left:-90px;
+
+}
+
+.circle-two{
+
+    width:350px;
+
+    height:350px;
+
+    background:#818CF8;
+
+    bottom:-120px;
+
+    right:-120px;
+
+}
+
+
+/*=============================================================================
+    Login Card
+=============================================================================*/
+
+.login-card{
+
+    position:relative;
+
+    z-index:10;
+
+    width:100%;
+
+    max-width:500px;
+
+    padding:45px;
+
+    background:var(--card-bg);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.4);
+
+    border-radius:var(--radius);
+
+    box-shadow:var(--shadow-lg);
+
+    transition:var(--transition);
+
+}
+
+.login-card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 30px 70px rgba(37,99,235,.18);
+
+}
+
+
+/*=============================================================================
+    Signup Card
+=============================================================================*/
+
+.signup-card{
+
+    width:100%;
+
+    background:var(--card-bg);
+
+    backdrop-filter:blur(18px);
+
+    border-radius:22px;
+
+    border:1px solid rgba(255,255,255,.35);
+
+    padding:45px;
+
+    box-shadow:var(--shadow-lg);
+
+    transition:var(--transition);
+
+}
+
+.signup-card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+
+/*=============================================================================
+    Logo
+=============================================================================*/
+
+.logo-circle{
+
+    width:78px;
+
+    height:78px;
+
+    margin:auto;
+
+    margin-bottom:18px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+    );
+
+    color:#fff;
+
+    font-size:34px;
+
+    box-shadow:0 12px 30px rgba(37,99,235,.25);
+
+}
+
+.app-logo{
+
+    width:90px;
+
+    height:auto;
+
+}
+
+
+/*=============================================================================
+    Brand Title
+=============================================================================*/
+
+.brand-title{
+
+    font-size:2rem;
+
+    font-weight:800;
+
+    color:var(--dark);
+
+    margin-bottom:8px;
+
+}
+
+.brand-subtitle{
+
+    color:var(--primary);
+
+    font-weight:600;
+
+    letter-spacing:.4px;
+
+    margin-bottom:20px;
+
+}
+
+
+/*=============================================================================
+    Welcome Box
+=============================================================================*/
+
+.welcome-box{
+
+    margin-bottom:35px;
+
+}
+
+.welcome-box h4{
+
+    font-size:1.6rem;
+
+    font-weight:700;
+
+    color:var(--dark);
+
+    margin-bottom:10px;
+
+}
+
+.welcome-box p{
+
+    color:var(--gray);
+
+    font-size:.95rem;
+
+}
+
+
+/*=============================================================================
+    Container Animation
+=============================================================================*/
+
+.login-card,
+.signup-card{
+
+    animation:fadeUp .7s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+
+/*=============================================================================
+    SmartEnrollAI
+    Part 2 : Forms • Inputs • Buttons • Alerts • Divider
+=============================================================================*/
+
+/*=========================================================================
+    FORM LABELS
+=========================================================================*/
+
+.form-label{
+    font-size:0.95rem;
+    font-weight:600;
+    color:#374151;
+    margin-bottom:8px;
+}
+
+
+/*=========================================================================
+    INPUT GROUP
+=========================================================================*/
+
+.input-group{
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.input-group-text{
+    background:#F8FAFC;
+    border:1px solid #D1D5DB;
+    border-right:none;
+    color:#2563EB;
+    min-width:48px;
+    justify-content:center;
+    font-size:1rem;
+}
+
+
+/*=========================================================================
+    FORM CONTROL
+=========================================================================*/
+
+.form-control{
+    height:52px;
+    border:1px solid #D1D5DB;
+    font-size:15px;
+    border-left:none;
+    padding:12px 15px;
+    transition:all .25s ease;
+    box-shadow:none;
+}
+
+.form-control::placeholder{
+    color:#9CA3AF;
+}
+
+.form-control:focus{
+    border-color:#2563EB;
+    box-shadow:0 0 0 0.18rem rgba(37,99,235,.15);
+}
+
+
+/*=========================================================================
+    PASSWORD BUTTON
+=========================================================================*/
+
+.btn-outline-secondary{
+    border:1px solid #D1D5DB;
+    border-left:none;
+    background:#FFFFFF;
+    color:#6B7280;
+    width:52px;
+    transition:.25s;
+}
+
+.btn-outline-secondary:hover{
+    background:#2563EB;
+    border-color:#2563EB;
+    color:#FFFFFF;
+}
+
+.btn-outline-secondary:focus{
+    box-shadow:none;
+}
+
+
+/*=========================================================================
+    FORM TEXT
+=========================================================================*/
+
+.form-text{
+    font-size:.82rem;
+    color:#6B7280;
+    margin-top:6px;
+    line-height:1.5;
+}
+
+
+/*=========================================================================
+    CHECKBOX
+=========================================================================*/
+
+.form-check-input{
+    cursor:pointer;
+    width:18px;
+    height:18px;
+}
+
+.form-check-input:checked{
+    background:#2563EB;
+    border-color:#2563EB;
+}
+
+.form-check-label{
+    margin-left:6px;
+    color:#4B5563;
+    cursor:pointer;
+}
+
+
+/*=========================================================================
+    LINKS
+=========================================================================*/
+
+a{
+    text-decoration:none;
+    transition:.25s;
+}
+
+a:hover{
+    color:#1D4ED8;
+}
+
+
+/*=========================================================================
+    PRIMARY BUTTON
+=========================================================================*/
+
+.btn-primary{
+    background:linear-gradient(135deg,#2563EB,#1D4ED8);
+    border:none;
+    border-radius:12px;
+    height:54px;
+    font-weight:600;
+    font-size:16px;
+    letter-spacing:.3px;
+    transition:.3s;
+    box-shadow:0 8px 22px rgba(37,99,235,.18);
+}
+
+.btn-primary:hover{
+    transform:translateY(-2px);
+    background:linear-gradient(135deg,#1D4ED8,#1E40AF);
+    box-shadow:0 15px 30px rgba(37,99,235,.28);
+}
+
+.btn-primary:active{
+    transform:scale(.98);
+}
+
+.btn-primary:focus{
+    box-shadow:0 0 0 .18rem rgba(37,99,235,.18);
+}
+
+
+/*=========================================================================
+    LOGIN BUTTON
+=========================================================================*/
+
+.login-btn{
+    margin-top:8px;
+}
+
+
+/*=========================================================================
+    SIGNUP BUTTON
+=========================================================================*/
+
+.signup-btn{
+    margin-top:8px;
+}
+
+
+/*=========================================================================
+    ALERTS
+=========================================================================*/
+
+.alert{
+    border:none;
+    border-radius:12px;
+    font-size:.92rem;
+    padding:14px 16px;
+    margin-bottom:18px;
+    box-shadow:0 8px 18px rgba(0,0,0,.05);
+}
+
+.alert-success{
+    background:#ECFDF5;
+    color:#047857;
+}
+
+.alert-danger{
+    background:#FEF2F2;
+    color:#B91C1C;
+}
+
+.alert-warning{
+    background:#FFF7ED;
+    color:#B45309;
+}
+
+.alert-info{
+    background:#EFF6FF;
+    color:#1D4ED8;
+}
+
+
+/*=========================================================================
+    DIVIDER
+=========================================================================*/
+
+.divider{
+    display:flex;
+    align-items:center;
+    margin:28px 0;
+}
+
+.divider::before,
+.divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:#D1D5DB;
+}
+
+.divider span{
+    margin:0 18px;
+    color:#6B7280;
+    font-size:.85rem;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:1px;
+}
+
+
+/*=========================================================================
+    SIGNUP / LOGIN LINK
+=========================================================================*/
+
+.signup-link,
+.login-link{
+    font-weight:600;
+    color:#2563EB;
+}
+
+.signup-link:hover,
+.login-link:hover{
+    color:#1D4ED8;
+}
+
+
+/*=========================================================================
+    BUTTON LOADING
+=========================================================================*/
+
+button:disabled{
+    cursor:not-allowed;
+    opacity:.85;
+}
+
+
+/*=========================================================================
+    INPUT VALIDATION
+=========================================================================*/
+
+.form-control.is-valid{
+    border-color:#16A34A;
+}
+
+.form-control.is-invalid{
+    border-color:#DC2626;
+}
+
+.invalid-feedback{
+    font-size:.82rem;
+}
+
+.valid-feedback{
+    font-size:.82rem;
+}
+
+/*==============================================================================
+    SmartEnrollAI
+    Part 3 : Footer + Responsive + Animations + Background Effects
+==============================================================================*/
+
+
+/*==============================================================================
+    FOOTER
+==============================================================================*/
+
+.footer{
+    width:100%;
+    margin-top:40px;
+    padding:20px 15px;
+    text-align:center;
+    color:#6B7280;
+    font-size:14px;
+    line-height:1.7;
+}
+
+.footer p{
+    margin-bottom:6px;
+    font-weight:500;
+}
+
+.footer small{
+    color:#9CA3AF;
+}
+
+.footer i{
+    color:#2563EB;
+}
+
+
+/*==============================================================================
+    BACKGROUND EFFECTS
+==============================================================================*/
+
+.background-circle{
+    position:fixed;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:.30;
+    z-index:-1;
+    animation:floatAnimation 8s ease-in-out infinite;
+}
+
+.circle-one{
+    width:320px;
+    height:320px;
+    background:#2563EB;
+    top:-120px;
+    left:-120px;
+}
+
+.circle-two{
+    width:280px;
+    height:280px;
+    background:#7C3AED;
+    right:-100px;
+    bottom:-100px;
+    animation-delay:2s;
+}
+
+.circle-three{
+    width:220px;
+    height:220px;
+    background:#06B6D4;
+    top:45%;
+    left:60%;
+    opacity:.18;
+    animation-delay:4s;
+}
+
+
+/*==============================================================================
+    GLASS EFFECT
+==============================================================================*/
+
+.login-card,
+.signup-card{
+
+    backdrop-filter:blur(16px);
+
+    -webkit-backdrop-filter:blur(16px);
+
+}
+
+
+/*==============================================================================
+    HOVER ANIMATIONS
+==============================================================================*/
+
+.login-card:hover,
+.signup-card:hover{
+
+    transform:translateY(-6px);
+
+    transition:.35s ease;
+
+    box-shadow:
+        0 25px 60px rgba(37,99,235,.18);
+
+}
+
+button,
+.btn{
+
+    transition:.30s ease;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+.form-control{
+
+    transition:.25s ease;
+
+}
+
+.form-control:hover{
+
+    border-color:#60A5FA;
+
+}
+
+
+/*==============================================================================
+    FADE ANIMATION
+==============================================================================*/
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.login-card,
+.signup-card{
+
+    animation:fadeUp .8s ease;
+
+}
+
+
+/*==============================================================================
+    FLOATING BACKGROUND
+==============================================================================*/
+
+@keyframes floatAnimation{
+
+    0%{
+
+        transform:translateY(0px);
+
+    }
+
+    50%{
+
+        transform:translateY(-25px);
+
+    }
+
+    100%{
+
+        transform:translateY(0px);
+
+    }
+
+}
+
+
+/*==============================================================================
+    LOGO ANIMATION
+==============================================================================*/
+
+.logo-circle{
+
+    animation:logoPulse 3s infinite;
+
+}
+
+@keyframes logoPulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+
+/*==============================================================================
+    BUTTON SHINE EFFECT
+==============================================================================*/
+
+.btn-primary{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.btn-primary::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:-100%;
+
+    width:100%;
+
+    height:100%;
+
+    background:linear-gradient(
+
+        120deg,
+
+        transparent,
+
+        rgba(255,255,255,.35),
+
+        transparent
+
+    );
+
+    transition:.7s;
+
+}
+
+.btn-primary:hover::before{
+
+    left:100%;
+
+}
+
+
+/*==============================================================================
+    SCROLLBAR
+==============================================================================*/
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#E5E7EB;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2563EB;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#1D4ED8;
+
+}
+
+
+/*==============================================================================
+    RESPONSIVE DESIGN
+==============================================================================*/
+
+@media (max-width:1200px){
+
+    .login-card,
+    .signup-card{
+
+        max-width:520px;
+
+    }
+
+}
+
+
+@media (max-width:992px){
+
+    .login-card,
+    .signup-card{
+
+        width:92%;
+
+        padding:35px;
+
+    }
+
+    .brand-title{
+
+        font-size:30px;
+
+    }
+
+}
+
+
+@media (max-width:768px){
+
+    body{
+
+        padding:20px;
+
+    }
+
+    .login-card,
+    .signup-card{
+
+        width:100%;
+
+        padding:30px 25px;
+
+        border-radius:18px;
+
+    }
+
+    .brand-title{
+
+        font-size:28px;
+
+    }
+
+    .brand-subtitle{
+
+        font-size:15px;
+
+    }
+
+    .footer{
+
+        margin-top:25px;
+
+        font-size:13px;
+
+    }
+
+}
+
+
+@media (max-width:576px){
+
+    .login-card,
+    .signup-card{
+
+        padding:25px 20px;
+
+    }
+
+    .brand-title{
+
+        font-size:24px;
+
+    }
+
+    .welcome-box h4{
+
+        font-size:22px;
+
+    }
+
+    .btn{
+
+        font-size:15px;
+
+    }
+
+    .footer{
+
+        padding:18px 10px;
+
+    }
+
+}
+
+
+@media (max-width:420px){
+
+    .login-card,
+    .signup-card{
+
+        padding:20px 16px;
+
+    }
+
+    .brand-title{
+
+        font-size:22px;
+
+    }
+
+    .form-control{
+
+        font-size:14px;
+
+    }
+
+    .btn{
+
+        font-size:14px;
+
+        padding:12px;
+
+    }
+
+}
+
+/*==============================================================================
+    SmartEnrollAI
+    AI Registration Assistant
+    File : style.css
+    Part 4 : Utility Classes + Bootstrap Overrides + Final Polish
+==============================================================================*/
+
+
+/*==============================================================================
+    Utility Classes
+==============================================================================*/
+
+.text-primary-brand{
+    color:#2563EB !important;
+}
+
+.bg-primary-brand{
+    background:#2563EB !important;
+}
+
+.fw-500{
+    font-weight:500;
+}
+
+.fw-600{
+    font-weight:600;
+}
+
+.fw-700{
+    font-weight:700;
+}
+
+.rounded-xl{
+    border-radius:18px !important;
+}
+
+.rounded-2xl{
+    border-radius:24px !important;
+}
+
+.shadow-soft{
+    box-shadow:
+        0 12px 40px rgba(15,23,42,.10);
+}
+
+.shadow-hover:hover{
+    box-shadow:
+        0 20px 55px rgba(37,99,235,.20);
+}
+
+.cursor-pointer{
+    cursor:pointer;
+}
+
+.w-fit{
+    width:fit-content;
+}
+
+.transition{
+    transition:.30s ease;
+}
+
+.d-none{
+    display:none !important;
+}
+
+
+/*==============================================================================
+    Bootstrap Overrides
+==============================================================================*/
+
+.btn{
+    border-radius:12px;
+    font-weight:600;
+    transition:.30s ease;
+}
+
+.btn:focus{
+    box-shadow:none;
+}
+
+.btn-primary{
+    background:#2563EB;
+    border-color:#2563EB;
+}
+
+.btn-primary:hover{
+    background:#1D4ED8;
+    border-color:#1D4ED8;
+}
+
+.btn-primary:active{
+    background:#1E40AF !important;
+    border-color:#1E40AF !important;
+}
+
+.btn-outline-secondary{
+    border-color:#d1d5db;
+}
+
+.btn-outline-secondary:hover{
+    background:#f3f4f6;
+    color:#111827;
+}
+
+.form-control{
+    border-radius:12px;
+}
+
+.form-control:focus{
+    box-shadow:none;
+    border-color:#2563EB;
+}
+
+.form-select{
+    border-radius:12px;
+}
+
+.form-select:focus{
+    box-shadow:none;
+    border-color:#2563EB;
+}
+
+.input-group-text{
+    border-radius:12px 0 0 12px;
+}
+
+.input-group>.btn{
+    border-radius:0 12px 12px 0;
+}
+
+.form-check-input:checked{
+    background:#2563EB;
+    border-color:#2563EB;
+}
+
+.form-check-input:focus{
+    box-shadow:none;
+}
+
+.alert{
+    border:none;
+    border-radius:14px;
+    font-size:.95rem;
+}
+
+.alert-success{
+    background:#ECFDF5;
+    color:#065F46;
+}
+
+.alert-danger{
+    background:#FEF2F2;
+    color:#991B1B;
+}
+
+.alert-warning{
+    background:#FFFBEB;
+    color:#92400E;
+}
+
+.alert-info{
+    background:#EFF6FF;
+    color:#1D4ED8;
+}
+
+.dropdown-menu{
+    border:none;
+    border-radius:14px;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+}
+
+.navbar{
+    backdrop-filter:blur(14px);
+}
+
+
+/*==============================================================================
+    Links
+==============================================================================*/
+
+a{
+    text-decoration:none;
+    transition:.25s;
+}
+
+a:hover{
+    color:#1D4ED8;
+}
+
+.signup-link,
+.login-link{
+    font-weight:600;
+    color:#2563EB;
+}
+
+.signup-link:hover,
+.login-link:hover{
+    color:#1E40AF;
+}
+
+
+/*==============================================================================
+    Divider
+==============================================================================*/
+
+.divider{
+    display:flex;
+    align-items:center;
+    margin:28px 0;
+}
+
+.divider::before,
+.divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:#E5E7EB;
+}
+
+.divider span{
+    padding:0 16px;
+    color:#6B7280;
+    font-size:.85rem;
+    font-weight:600;
+    letter-spacing:.08em;
+}
+
+
+/*==============================================================================
+    Loading Button
+==============================================================================*/
+
+button:disabled{
+    cursor:not-allowed;
+    opacity:.75;
+}
+
+.spinner-border-sm{
+    width:1rem;
+    height:1rem;
+}
+
+
+/*==============================================================================
+    Password Toggle Button
+==============================================================================*/
+
+#togglePassword,
+#toggleConfirmPassword{
+    min-width:48px;
+}
+
+#togglePassword:hover,
+#toggleConfirmPassword:hover{
+    background:#F3F4F6;
+}
+
+
+/*==============================================================================
+    Scrollbar
+==============================================================================*/
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#F3F4F6;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#CBD5E1;
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background:#94A3B8;
+}
+
+
+/*==============================================================================
+    Selection
+==============================================================================*/
+
+::selection{
+    background:#2563EB;
+    color:#FFFFFF;
+}
+
+
+/*==============================================================================
+    Focus Accessibility
+==============================================================================*/
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+a:focus-visible{
+    outline:3px solid rgba(37,99,235,.25);
+    outline-offset:2px;
+}
+
+
+/*==============================================================================
+    Image Helpers
+==============================================================================*/
+
+img{
+    max-width:100%;
+    display:block;
+}
+
+.logo-img{
+    width:72px;
+    height:72px;
+    object-fit:contain;
+}
+
+
+/*==============================================================================
+    Animation Helpers
+==============================================================================*/
+
+.fade-up{
+    animation:fadeUp .7s ease;
+}
+
+.fade-in{
+    animation:fadeIn .7s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+
+/*==============================================================================
+    Print
+==============================================================================*/
+
+@media print{
+
+    .login-container,
+    .signup-page,
+    .background-circle,
+    .footer{
+        display:none !important;
+    }
+
+}
+
+
+/*==============================================================================
+    End of SmartEnrollAI Stylesheet
+==============================================================================*/
+
+/*==============================================================================
+    SmartEnrollAI
+    Part 5
+    Authentication Pages
+    Forgot Password
+    Verify OTP
+    Reset Password
+    Email Verification
+==============================================================================*/
+
+
+/*==============================================================================
+    Auth Card Icon
+==============================================================================*/
+
+.auth-icon{
+
+    width:90px;
+    height:90px;
+
+    margin:0 auto 25px;
+
+    border-radius:50%;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:42px;
+
+    color:#FFFFFF;
+
+    background:linear-gradient(
+        135deg,
+        #2563EB,
+        #4F46E5
+    );
+
+    box-shadow:0 15px 35px rgba(37,99,235,.25);
+
+}
+
+
+/*==============================================================================
+    Auth Title
+==============================================================================*/
+
+.auth-title{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#111827;
+
+    margin-bottom:12px;
+
+}
+
+
+.auth-subtitle{
+
+    color:#6B7280;
+
+    font-size:15px;
+
+    margin-bottom:30px;
+
+    line-height:1.7;
+
+}
+
+
+/*==============================================================================
+    OTP Input
+==============================================================================*/
+
+.otp-container{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    margin:30px 0;
+
+}
+
+
+.otp-input{
+
+    width:58px;
+
+    height:58px;
+
+    border:2px solid #D1D5DB;
+
+    border-radius:12px;
+
+    text-align:center;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    transition:.25s;
+
+}
+
+
+.otp-input:focus{
+
+    outline:none;
+
+    border-color:#2563EB;
+
+    box-shadow:0 0 0 .18rem rgba(37,99,235,.15);
+
+}
+
+
+/*==============================================================================
+    Countdown
+==============================================================================*/
+
+.countdown{
+
+    font-size:14px;
+
+    color:#6B7280;
+
+    text-align:center;
+
+    margin-top:20px;
+
+}
+
+
+/*==============================================================================
+    Verification Icon
+==============================================================================*/
+
+.success-icon{
+
+    width:110px;
+
+    height:110px;
+
+    margin:auto;
+
+    border-radius:50%;
+
+    background:#ECFDF5;
+
+    color:#10B981;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:60px;
+
+}
+
+
+/*==============================================================================
+    Information Box
+==============================================================================*/
+
+.info-box{
+
+    background:#F8FAFC;
+
+    border:1px solid #E5E7EB;
+
+    border-radius:14px;
+
+    padding:18px;
+
+    margin:25px 0;
+
+}
+
+
+.info-box ul{
+
+    margin:10px 0 0 18px;
+
+}
+
+
+.info-box li{
+
+    color:#6B7280;
+
+    margin-bottom:6px;
+
+}
+
+
+/*==============================================================================
+    Resend Link
+==============================================================================*/
+
+.resend-link{
+
+    color:#2563EB;
+
+    font-weight:600;
+
+}
+
+
+.resend-link:hover{
+
+    color:#1D4ED8;
+
+}
+
+
+/*==============================================================================
+    Success Message
+==============================================================================*/
+
+.success-message{
+
+    background:#ECFDF5;
+
+    border:1px solid #BBF7D0;
+
+    color:#166534;
+
+    border-radius:14px;
+
+    padding:18px;
+
+    margin-bottom:25px;
+
+}
+
+
+/*==============================================================================
+    Responsive
+==============================================================================*/
+
+@media(max-width:576px){
+
+    .otp-container{
+
+        gap:8px;
+
+    }
+
+    .otp-input{
+
+        width:48px;
+
+        height:48px;
+
+        font-size:18px;
+
+    }
+
+    .auth-title{
+
+        font-size:24px;
+
+    }
+
+}

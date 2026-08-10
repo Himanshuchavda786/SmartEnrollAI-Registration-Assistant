@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartEnrollAI</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-family:Arial, Helvetica, sans-serif;
+            background:#f5f7fb;
+        }
+
+        .container{
+            text-align:center;
+        }
+
+        h1{
+            font-size:48px;
+            margin-bottom:15px;
+        }
+
+        h3{
+            font-size:26px;
+            margin-bottom:10px;
+            color:#2563EB;
+        }
+
+        p{
+            font-size:18px;
+            color:#555;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+    <h1>🤖 SmartEnrollAI</h1>
+
+    <h3>AI Registration Assistant</h3>
+
+    <p>Application is running successfully 🚀</p>
+
+    <br><br>
+
+    <a href="{{ url_for('auth.login') }}">
+        <button>Login</button>
+    </a>
+
+    <a href="{{ url_for('auth.signup') }}">
+        <button>Sign Up</button>
+    </a>
+
+</div>
+
+</body>
+
+</html>

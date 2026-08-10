@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- ===========================================================
+        SmartEnrollAI
+        AI Registration Assistant
+    ============================================================ -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        SmartEnrollAI | AI Registration Assistant
+    </title>
+
+    <!-- Google Font -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <!-- Chat CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/chat.css') }}"
+    >
+
+</head>
+
+<body>
+
+<!-- ===========================================================
+    MAIN APPLICATION
+=========================================================== -->
+
+<div class="chat-container">
+
+    <!-- =======================================================
+        SIDEBAR
+    ======================================================== -->
+
+    <aside
+        class="chat-sidebar"
+        id="chatSidebar"
+    >
+
+        <!-- Sidebar Header -->
+
+        <div class="sidebar-top">
+
+            <!-- Sidebar Toggle -->
+
+            <button
+        type="button"
+        class="sidebar-toggle"
+        id="sidebarToggle"
+        title="Toggle sidebar">
+
+        <i class="bi bi-layout-sidebar-inset"></i>
+
+    </button>
+
+            <!-- New Chat -->
+
+            <button
+                class="new-chat-btn"
+                id="newChatBtn"
+                type="button"
+            >
+
+                <i class="bi bi-plus-lg"></i>
+
+                <span>
+
+                    New Chat
+
+                </span>
+
+            </button>
+
+            <!-- Navigation -->
+
+            <div class="sidebar-menu">
+
+                <div
+        class="sidebar-item active"
+        id="menuAssistant">
+
+        <div class="sidebar-icon">
+            <i class="bi bi-chat-dots"></i>
+        </div>
+
+        <span>AI Assistant</span>
+
+    </div>
+
+    <div
+        class="sidebar-item"
+        id="menuRegistration">
+
+        <div class="sidebar-icon">
+            <i class="bi bi-file-earmark-text"></i>
+        </div>
+
+        <span>My Registration</span>
+
+    </div>
+
+    <div
+        class="sidebar-item"
+        id="menuGuide">
+
+        <div class="sidebar-icon">
+            <i class="bi bi-book"></i>
+        </div>
+
+        <span>Internship Guide</span>
+
+    </div>
+
+    <div
+        class="sidebar-item"
+        id="menuCertificate">
+
+        <div class="sidebar-icon">
+            <i class="bi bi-award"></i>
+        </div>
+
+        <span>Certificates</span>
+
+    </div>
+
+    <div
+        class="sidebar-item"
+        id="menuSettings">
+
+        <div class="sidebar-icon">
+            <i class="bi bi-gear"></i>
+        </div>
+
+        <span>Settings</span>
+
+    </div>
+
+</div>
+
+            <!-- Recent Chats -->
+
+            <div class="chat-history">
+
+                <div class="history-title">
+
+                    Recent Chats
+
+                </div>
+
+                <div
+                    class="history-list"
+                    id="historyList"
+                >
+
+                    <div class="history-item active">
+
+                        <i class="bi bi-chat-left-text"></i>
+
+                        Internship Registration
+
+                    </div>
+
+                    <div class="history-item">
+
+                        <i class="bi bi-chat-left-text"></i>
+
+                        Certificate Information
+
+                    </div>
+
+                    <div class="history-item">
+
+                        <i class="bi bi-chat-left-text"></i>
+
+                        Eligibility Query
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Sidebar Footer -->
+
+        <div class="sidebar-footer">
+
+            <div class="user-card">
+
+                <div class="user-avatar">
+
+                    {{ session['username'][0]|upper }}
+
+                </div>
+
+                <div class="user-info">
+
+                    <div class="user-name">
+
+                        {{ session['username'] }}
+
+                    </div>
+
+                    <div class="user-role">
+
+                        Student Account
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <a
+                href="{{ url_for('auth.logout') }}"
+                class="logout-btn"
+            >
+
+                <i class="bi bi-box-arrow-right"></i>
+
+                <span>
+
+                    Logout
+
+                </span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- =======================================================
+        MAIN CHAT AREA
+        (Part 1B Starts Here)
+    ======================================================== -->
+
+    <main
+        class="chat-main"
+        id="chatMain"
+    >
+
+        <!-- =======================================================
+    MAIN BRAND HEADER
+======================================================= -->
+
+        <div class="main-brand">
+
+            <div class="main-brand-logo">
+
+                <i class="bi bi-robot"></i>
+
+            </div>
+
+    <div class="main-brand-text">
+
+        <div class="main-brand-title">
+
+            SmartEnrollAI
+
+        </div>
+
+        <div class="main-brand-subtitle">
+
+            Registration Assistant
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =======================================================
+    CHAT CONTENT
+======================================================= -->
+
+        <div
+    class="chat-content"
+    id="chatContent">
+
+    <!-- ==========================================
+        WELCOME SCREEN
+    =========================================== -->
+
+            <section
+        class="welcome-screen"
+        id="welcomeScreen">
+
+                <h1 class="welcome-title">
+
+            Welcome to SmartEnrollAI
+
+                </h1>
+
+                <p class="welcome-subtitle">
+
+            Ask anything about internship registration,
+            eligibility, certificates, project submission,
+            login issues and student support.
+
+                </p>
+
+
+        <!-- ======================================
+            SUGGESTION CARDS
+        ======================================= -->
+
+                <div class="suggestion-grid">
+
+    <button
+        id="registerSuggestion"
+        class="suggestion-card"
+        type="button">
+
+        <i class="bi bi-person-plus"></i>
+
+        <span>Register Internship</span>
+
+    </button>
+
+    <button
+        id="internshipSuggestion"
+        class="suggestion-card"
+        type="button">
+
+        <i class="bi bi-book"></i>
+
+        <span>Internship Details</span>
+
+    </button>
+
+    <button
+        id="eligibilitySuggestion"
+        class="suggestion-card"
+        type="button">
+
+        <i class="bi bi-patch-check"></i>
+
+        <span>Eligibility Check</span>
+
+    </button>
+
+    <button
+        id="certificateSuggestion"
+        class="suggestion-card"
+        type="button">
+
+        <i class="bi bi-award"></i>
+
+        <span>Certificate Information</span>
+
+    </button>
+
+</div>
+
+            </section>
+
+
+    <!-- ==========================================
+        CHAT AREA
+        Hidden Initially
+    =========================================== -->
+
+            <section
+                class="chat-messages"
+                id="chatMessages"
+                style="display:none;">
+            </section>
+
+
+    <!-- ==========================================
+        TYPING INDICATOR
+    =========================================== -->
+
+            <div
+        class="typing-container"
+        id="typingIndicator"
+        style="display:none;">
+
+                <div class="typing-header">
+
+                    <div class="typing-title">
+
+                SmartEnrollAI
+
+                    </div>
+
+                    <div class="typing-status">
+
+                Thinking...
+
+                    </div>
+
+                </div>
+
+                <div class="typing-dots">
+
+                    <span class="typing-dot"></span>
+
+                    <span class="typing-dot"></span>
+
+                    <span class="typing-dot"></span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+<!-- =======================================================
+    CHAT INPUT
+======================================================= -->
+
+        <div class="chat-input-area">
+
+            <form
+        id="chatForm"
+        autocomplete="off">
+
+                <div class="chat-input-container">
+
+                    <button
+                type="button"
+                class="input-action"
+                title="Attach File">
+
+                        <i class="bi bi-paperclip"></i>
+
+                    </button>
+
+                    <textarea
+                id="userInput"
+                class="chat-input"
+                rows="1"
+                placeholder="Ask anything about internship registration..."></textarea>
+
+                    <button
+                type="button"
+                class="input-action voice-btn"
+                title="Voice">
+
+                        <i class="bi bi-mic"></i>
+
+                    </button>
+
+                    <button
+                type="submit"
+                class="send-btn"
+                id="sendButton">
+
+                        <i class="bi bi-send-fill"></i>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            <div class="input-footer">
+
+        SmartEnrollAI can make mistakes.
+        Please verify important information.
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- ===========================================================
+    JAVASCRIPT
+=========================================================== -->
+
+<script
+    src="{{ url_for('static', filename='js/chat.js') }}">
+</script>
+
+</body>
+
+</html>

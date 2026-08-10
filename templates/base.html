@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- =======================================================
+        SmartEnrollAI
+        Base Template
+    ======================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="SmartEnrollAI - AI Registration Assistant for Student Support & Internship Management"
+    >
+
+    <meta
+        name="keywords"
+        content="AI, NLP, Machine Learning, Registration, Chatbot, Internship"
+    >
+
+    <meta
+        name="author"
+        content="Himanshu Chavda"
+    >
+
+    <title>
+        {% block title %}
+            SmartEnrollAI
+        {% endblock %}
+    </title>
+
+
+    <!-- =======================================================
+        Google Fonts
+    ======================================================== -->
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- =======================================================
+        Bootstrap CSS
+    ======================================================== -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+
+    <!-- =======================================================
+        Bootstrap Icons
+    ======================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@5.3.3/font/bootstrap-icons.min.css"
+    >
+
+
+    <!-- =======================================================
+        Custom CSS
+    ======================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+
+    <!-- =======================================================
+        Additional Page CSS
+    ======================================================== -->
+
+    {% block extra_css %}
+    {% endblock %}
+
+</head>
+
+
+<body>
+
+<!-- ==========================================================
+    Navigation Bar
+
+    Hide the normal application navbar for:
+    1. Chatbot page
+    2. Admin pages
+
+    Admin pages use their own sidebar and admin header.
+=========================================================== -->
+
+{% if request.blueprint != 'admin' and request.endpoint != 'chatbot.chat' %}
+
+<nav
+    class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm"
+>
+
+    <div class="container-lg">
+
+
+        <!-- ==================================================
+            Brand
+        =================================================== -->
+
+        <a
+            class="navbar-brand fw-bold"
+            href="{{ url_for('home') }}"
+        >
+
+            <i class="bi bi-cpu-fill me-2"></i>
+
+            SmartEnrollAI
+
+        </a>
+
+
+        <!-- ==================================================
+            Mobile Navigation Toggle
+        =================================================== -->
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarMenu"
+            aria-controls="navbarMenu"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+        >
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <!-- ==================================================
+            Navigation Menu
+        =================================================== -->
+
+        <div
+            class="collapse navbar-collapse"
+            id="navbarMenu"
+        >
+
+            <ul
+                class="navbar-nav ms-auto align-items-lg-center"
+            >
+
+
+                <!-- ==========================================
+                    Home
+                =========================================== -->
+
+                <li class="nav-item">
+
+                    <a
+                        class="nav-link"
+                        href="{{ url_for('home') }}"
+                    >
+
+                        <i class="bi bi-house-door me-1"></i>
+
+                        Home
+
+                    </a>
+
+                </li>
+
+
+                <!-- ==========================================
+                    Logged In User
+                =========================================== -->
+
+                {% if session.get("logged_in") %}
+
+
+                    <!-- ======================================
+                        Admin Dashboard
+                    ======================================= -->
+
+                    {% if session.get("role") == "admin" %}
+
+                        <li class="nav-item">
+
+                            <a
+                                class="nav-link"
+                                href="{{ url_for('admin.dashboard') }}"
+                            >
+
+                                <i
+                                    class="bi bi-speedometer2 me-1"
+                                ></i>
+
+                                Dashboard
+
+                            </a>
+
+                        </li>
+
+                    {% endif %}
+
+
+                    <!-- ======================================
+                        User Dropdown
+                    ======================================= -->
+
+                    <li class="nav-item dropdown">
+
+                        <a
+                            class="nav-link dropdown-toggle"
+                            href="#"
+                            role="button"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false"
+                        >
+
+                            <i
+                                class="bi bi-person-circle me-1"
+                            ></i>
+
+                            {{ session.get("full_name") }}
+
+                        </a>
+
+
+                        <ul
+                            class="dropdown-menu dropdown-menu-end"
+                        >
+
+
+                            <!-- Username -->
+
+                            <li>
+
+                                <span
+                                    class="dropdown-item-text"
+                                >
+
+                                    <strong>
+
+                                        {{ session.get("username") }}
+
+                                    </strong>
+
+                                </span>
+
+                            </li>
+
+
+                            <!-- User Role -->
+
+                            <li>
+
+                                <span
+                                    class="dropdown-item-text text-muted"
+                                >
+
+                                    {{ session.get(
+                                        "role",
+                                        "User"
+                                    )|title }}
+
+                                </span>
+
+                            </li>
+
+
+                            <li>
+
+                                <hr
+                                    class="dropdown-divider"
+                                >
+
+                            </li>
+
+
+                            <!-- Logout -->
+
+                            <li>
+
+                                <a
+                                    class="dropdown-item text-danger"
+                                    href="{{ url_for('auth.logout') }}"
+                                >
+
+                                    <i
+                                        class="bi bi-box-arrow-right me-2"
+                                    ></i>
+
+                                    Logout
+
+                                </a>
+
+                            </li>
+
+                        </ul>
+
+                    </li>
+
+
+                <!-- ==========================================
+                    Guest User
+                =========================================== -->
+
+                {% else %}
+
+
+                    <!-- Login -->
+
+                    <li class="nav-item">
+
+                        <a
+                            class="nav-link"
+                            href="{{ url_for('auth.login') }}"
+                        >
+
+                            <i
+                                class="bi bi-box-arrow-in-right me-1"
+                            ></i>
+
+                            Login
+
+                        </a>
+
+                    </li>
+
+
+                    <!-- Sign Up -->
+
+                    <li class="nav-item ms-lg-2">
+
+                        <a
+                            class="btn btn-primary px-4"
+                            href="{{ url_for('auth.signup') }}"
+                        >
+
+                            Sign Up
+
+                        </a>
+
+                    </li>
+
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+{% endif %}
+
+
+<!-- ==========================================================
+    Flash Messages
+
+    Normal application pages:
+        Show normal Bootstrap flash container.
+
+    Admin pages:
+        Do not show this global container.
+
+        Reason:
+        The admin layout has its own full-width interface.
+=========================================================== -->
+
+{% if request.blueprint != 'admin' and request.endpoint != 'chatbot.chat' %}
+
+<div class="container mt-4">
+
+    {% with messages = get_flashed_messages(
+        with_categories=true
+    ) %}
+
+    {% if messages %}
+
+        {% for category, message in messages %}
+
+
+        <div
+            class="alert alert-{{ category }}
+                   alert-dismissible fade show shadow-sm"
+            role="alert"
+        >
+
+
+            <!-- ==============================================
+                Alert Icon
+            =============================================== -->
+
+            {% if category == "success" %}
+
+                <i
+                    class="bi bi-check-circle-fill me-2"
+                ></i>
+
+            {% elif category == "danger" %}
+
+                <i
+                    class="bi bi-x-circle-fill me-2"
+                ></i>
+
+            {% elif category == "warning" %}
+
+                <i
+                    class="bi bi-exclamation-triangle-fill me-2"
+                ></i>
+
+            {% elif category == "info" %}
+
+                <i
+                    class="bi bi-info-circle-fill me-2"
+                ></i>
+
+            {% else %}
+
+                <i
+                    class="bi bi-bell-fill me-2"
+                ></i>
+
+            {% endif %}
+
+
+            <!-- ==============================================
+                Flash Message
+            =============================================== -->
+
+            {{ message }}
+
+
+            <!-- ==============================================
+                Close Button
+            =============================================== -->
+
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+                aria-label="Close"
+            >
+            </button>
+
+        </div>
+
+
+        {% endfor %}
+
+    {% endif %}
+
+    {% endwith %}
+
+</div>
+
+{% endif %}
+
+
+<!-- ==========================================================
+    Main Content
+=========================================================== -->
+
+{% block content %}
+{% endblock %}
+
+
+<!-- ==========================================================
+    Footer
+
+    Hide normal footer for:
+    1. Chatbot
+    2. Admin pages
+
+    Admin pages provide their own admin footer.
+=========================================================== -->
+
+{% if request.blueprint != 'admin' and request.endpoint != 'chatbot.chat' %}
+
+<footer
+    class="border-top mt-5 py-4 bg-light"
+>
+
+    <div class="container-lg">
+
+        <div class="row align-items-center">
+
+
+            <!-- ==================================================
+                Footer Left
+            =================================================== -->
+
+            <div
+                class="col-md-6 text-center text-md-start"
+            >
+
+                <h6 class="fw-bold mb-1">
+
+                    SmartEnrollAI
+
+                </h6>
+
+                <p class="text-muted mb-0 small">
+
+                    AI Registration Assistant
+
+                </p>
+
+            </div>
+
+
+            <!-- ==================================================
+                Footer Right
+            =================================================== -->
+
+            <div
+                class="col-md-6 text-center text-md-end"
+            >
+
+                <small class="text-muted">
+
+                    © {{ current_year|default(2026) }}
+
+                    SmartEnrollAI
+
+                    • Powered by Flask
+
+                    • Python
+
+                    • NLP
+
+                    • Machine Learning
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+{% endif %}
+
+
+<!-- ==========================================================
+    Bootstrap Bundle
+=========================================================== -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+<!-- ==========================================================
+    Custom JavaScript
+
+    auth.js is kept here because this is your existing
+    global application structure.
+
+    Your admin.js is loaded separately through:
+    templates/admin/base.html
+=========================================================== -->
+
+<script
+    src="{{ url_for('static', filename='js/auth.js') }}"
+></script>
+
+
+<!-- ==========================================================
+    Auto Hide Flash Messages
+
+    Runs only when Bootstrap is available.
+=========================================================== -->
+
+<script>
+
+    window.setTimeout(
+        function () {
+
+            if (
+                typeof bootstrap !== "undefined"
+            ) {
+
+                document
+                    .querySelectorAll(".alert")
+                    .forEach(
+                        function (alert) {
+
+                            bootstrap
+                                .Alert
+                                .getOrCreateInstance(
+                                    alert
+                                )
+                                .close();
+
+                        }
+                    );
+
+            }
+
+        },
+        5000
+    );
+
+</script>
+
+
+<!-- ==========================================================
+    Additional Page Scripts
+=========================================================== -->
+
+{% block scripts %}
+{% endblock %}
+
+</body>
+
+</html>

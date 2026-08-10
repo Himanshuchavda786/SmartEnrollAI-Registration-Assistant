@@ -1,0 +1,14 @@
+[
+    {
+        "user_id": "37b44b99-7029-4508-8bcd-dee7bf3c194e",
+        "full_name": "Himanshu Chavda",
+        "username": "H_m_chavda",
+        "email": "himanshuchavda9898@gmail.com",
+        "phone": "7486976379",
+        "password": "scrypt:32768:8:1$vDr0Pp3agNkm5Z3i$d825a4b294404913c4cd8a9558385cadb1ef37455f0703d4dc4635f1fbdac51446f52aec0224f9e0f7cf4a937da4111f4b000ae0542345379ab827ab7dffe979",
+        "role": "user",
+        "created_at": "2026-08-05 18:04:12",
+        "status": "Active",
+        "last_login": "2026-08-10 14:08:42"
+    }
+]
